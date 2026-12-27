@@ -2,7 +2,7 @@
 
 [Editor](https://promptmotion-nine.vercel.app/) · [Overview](../README.md) · [Hausa](HAUSA.md) · [Security](../SECURITY.md)
 
-This guide uses version 0.5. Start with the manual workflow if you want to try the editor without sending a request to an AI service.
+This guide uses version 0.6. Start with the manual workflow if you want to try the editor without sending a request to an AI service.
 
 ## Installation and offline use
 
@@ -121,9 +121,11 @@ The JS field is a synchronous function body. It receives `ctx`, `w`, `h`, elapse
 ## Reuse a style
 
 - **Skill.** Open **Skills**, edit the instructions or import a Markdown or text file. Give it a new name and choose **Save & activate**. Select it under **Active skill** in AI Studio.
-- **Plugin.** In **Skills**, choose **Download sample ZIP**, then **Import plugin ZIP**. Expand each file in the review dialog. Long files appear as separate parts. Check the selection counter before installing. A matching name changes the button to **Replace & enable**. Uncheck anything private or irrelevant, then choose **Install & enable**. Use the checkbox beside the installed plugin to disable it.
+- **No skill.** Choose **No skill** in AI Studio or Skills to omit style instructions. This is the default for new workspaces. Plugins have their own switches. Turn those off too for a prompt without plugin instructions.
+- **Plugin.** In **Skills**, choose **Import plugin ZIP or file**. You can install an entire ZIP without a manifest or import a single file. Search by filename, expand a row to inspect text and tick only the files you want to send. Check the manifest and SKILL.md selections before pressing **Install & enable**. A matching name offers **Replace & enable**.
+- **Manage files.** Click the file count to change selections. **Original** downloads the complete original upload, including unchecked files. Reimport older plugins once to restore files that earlier versions skipped.
 
-A ZIP needs a recognized manifest (`plugin.json`, `manifest.json` or `ai-plugin.json`) or a `SKILL.md`. Selected text resources can be Markdown, plain text, JSON or YAML. Limits include 5 MB per archive, 250 entries and 32,000 selected characters per plugin. Plugin scripts and MCP servers do not execute. Enabled instructions can still influence generated code.
+The browser keeps the original regardless of file type or entry count, subject to available memory, storage and ZIP compatibility. Text preview supports UTF-8 entries up to 8 MiB each. Binary assets, unsupported entries and larger files stay in the original. There is no fixed combined character limit in the editor. Your provider may charge more or reject oversized prompts. Scripts and MCP servers do not run.
 
 ## Save, protect and export
 

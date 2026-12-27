@@ -55,8 +55,8 @@ function shapes(items){
 if(!Array.isArray(items))return []
 return items.slice(0,24).filter(Boolean).map(v=>({kind:pick(['circle','ring','rect','triangle'],v.kind),color:/^#[0-9a-f]{6}$/i.test(v.color)?v.color:'#ffffff',points:(Array.isArray(v.points)?v.points:[]).filter(Array.isArray).slice(0,12).map(q=>[clamp(+q[0]||0,-100,200),clamp(+q[1]||0,-100,200),clamp(+q[2]||0,0,120),clamp(+q[3]||0,-1440,1440),clamp(+q[4]||0,0,1)])})).filter(v=>v.points.length>1)}
 function clean(s){return {html:str(s.html,16000),css:str(s.css,16000),js:str(s.js,50000),shapes:shapes(s.shapes),title:str(s.title),sub:str(s.sub,150),tag:str(s.tag,38),duration:clamp(+s.duration||4,.25,180),color:/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#9360ff',effect:pick(effects,s.effect),move:pick(moves,s.move),size:clamp(+s.size||100,40,150),y:clamp(+s.y||50,20,80),script:str(s.script,500),italic:s.italic!==false,offset:clamp(+s.offset||0,0,600),span:clamp(+s.span||0,0,600)}}
-let sample=[['Beyond limits.','A new dimension of creativity','#9454ff'],['Find your rhythm.','Every detail in motion','#37ceea'],['Make it yours.','Shape your own story','#fc63ae'],['Start today.','Learn With Muhammad','#ff9358']].map(([title,sub,color],i)=>clean({title,sub,color,effect:effects[i],move:moves[i],tag:'M O T I O N   /   0'+(i+1),duration:4}))
-let P={name:'Beyond limits',ratio:'16:9',scenes:sample},t=1.5,sel=0,mode=0,playing=false,muted=false,undo=[],redo=[],promptText='',skill='Cinematic minimal',skills={'Cinematic minimal':'Minimal typography, luminous gradients and concise cinematic phrasing.','Kinetic type':'Quick cuts, bold short lines, alternating motion.','Learn With Muhammad':'Hausa teaching with clean glowing gradients and clear examples.'},auto=true,withVoice=false,scope='Full project',duration=16
+let sample=[['Beyond limits.','A new dimension of creativity','#9454ff'],['Find your rhythm.','Every detail in motion','#37ceea'],['Make it yours.','Shape your own story','#fc63ae'],['Start today.','Create your first project','#ff9358']].map(([title,sub,color],i)=>clean({title,sub,color,effect:effects[i],move:moves[i],tag:'M O T I O N   /   0'+(i+1),duration:4}))
+let P={name:'Beyond limits',ratio:'16:9',scenes:sample},t=1.5,sel=0,mode=0,playing=false,muted=false,undo=[],redo=[],promptText='',skill='',skills={'Cinematic minimal':'Minimal typography, luminous gradients and concise cinematic phrasing.','Kinetic type':'Quick cuts, bold short lines, alternating motion.'},auto=true,withVoice=false,scope='Full project',duration=16
 const cur=()=>P.scenes[sel],start=i=>P.scenes.slice(0,i).reduce((a,s)=>a+s.duration,0),total=()=>Math.round(start(P.scenes.length)*1e6)/1e6,locate=x=>{let i=0;while(i<P.scenes.length-1&&start(i+1)<=x)i++;return i}
 // The opaque frame only receives scene code and timing. Its worker owns the JS canvas.
 function workerMain(){
@@ -376,6 +376,10 @@ function save(){
  }
  shelf[current]={P,t:recording?0:t,promptText,duration,manualSeconds,reviewKind,draftVoice,withVoice,auto,media}
  const ids=new Set(Object.values(shelf).flatMap(doc=>Object.values(doc.media).map(m=>m.id)))
+ for(const p of plugins)if(p.archive){
+  ids.add(p.archive)
+  if(archiveDraft?.id===p.archive)assets[p.archive]=archiveDraft.bytes
+ }
  const connections=remember&&gate.salt&&(!expires||expires>Date.now())?{active,vid,vk,voiceModel,expires,ttl,ttlUnit,profiles:providers.map(({key,model,base,models})=>({key,model,base,models:models.slice(0,500)}))}:null
  const json=JSON.stringify({shelf,current,skills,plugins,skill,connections})
  unsaved=true;saveIndicator('Saving…')
@@ -383,7 +387,7 @@ function save(){
   if(number!==seq)return true
   let batch=[['workspace',await encrypt(enc.encode(json),master,'workspace')]]
   for(let id of ids)if(!stored.has(id)){
-   if(!assets[id])throw Error('Audio unavailable')
+   if(!assets[id])throw Error('Local asset unavailable')
    batch.push([id,await encrypt(assets[id],master,id)])
   }
   await commit(batch,[...stored].filter(id=>!ids.has(id)))
@@ -441,6 +445,7 @@ async function startEditor(){
  let obj=JSON.parse(dec.decode(await decrypt(data,master,'workspace')))
  ;({shelf,skills,plugins,skill}=obj)
  stored=new Set(Object.values(shelf).flatMap(x=>Object.values(x.media).map(m=>m.id)))
+ for(const p of plugins)if(p.archive)stored.add(p.archive)
  await restore(obj.current)
  if(obj.connections&&gate.salt&&(!obj.connections.expires||obj.connections.expires>Date.now())){
  remember=true;let c=obj.connections;active=c.active;vid=c.vid;vk=c.vk;voiceModel=c.voiceModel;expires=c.expires||0;ttl=c.ttl||0;ttlUnit=c.ttlUnit||60;armExpiry()
@@ -452,6 +457,8 @@ async function startEditor(){
  try{old=JSON.parse(localStorage.pm)}catch{}
  if(old?.P){P=old.P;skills=old.skills||skills;plugins=old.plugins||[];skill=old.skill||skill}
  }
+ if(skills['Learn With Muhammad']==='Hausa teaching with clean glowing gradients and clear examples.')delete skills['Learn With Muhammad']
+ if(!Object.hasOwn(skills,skill))skill=''
  unlocked=true;dlg.close();document.body.classList.remove('locked');refresh()
  if(await write)try{localStorage.removeItem('pm')}catch{}
  }catch{storageProblem()}
@@ -636,7 +643,7 @@ let s=cur(),body=''
 if(mode===0)body=`${quickSwitch()}<label>Motion prompt <small style="color:#bfa8ff;float:right">HTML · CSS · JS</small></label><div class=box><textarea id=brief placeholder="Describe your video, style and message…" oninput="promptText=this.value;detectDuration()" onchange="save()">${esc(promptText)}</textarea><div class=row><button onclick="example()">${I('studio')} Try an example</button></div></div>
 <div class=row><label>Generate<select onchange="scope=this.value;if(scope==='Selected scene'){manualSeconds=true;duration=cur().duration;$('seconds').value=duration;durationLabel()}else detectDuration(true)">${opts(cur()?['Full project','Selected scene']:['Full project'],scope)}</select></label><label for=seconds>Seconds<input type=number id=seconds inputmode=decimal step=.1 style="margin-top:7px" min=1 max=180 value="${duration}" oninput="durationChange(this)"></label></div>
 <div class=timeRow><small id=durationNote></small><button class=chip hidden id=useTime onclick="detectDuration(true)">Use prompt time</button></div>
-<label>Active skill <small style="float:right">${plugins.filter(p=>p.enabled).length} plugins on</small></label><select onchange="skill=this.value">${opts(Object.keys(skills),skill)}</select>
+<label>Active skill <small style="float:right">${plugins.filter(p=>p.enabled).length} plugins on</small></label>${skillMenu()}
 <label class=row><input type=checkbox ${auto?'checked':''} onchange="auto=this.checked;$('reviewType').hidden=!auto;save()">Auto-review preview</label>
 <select id=reviewType aria-label="Review type" ${auto?'':'hidden'} onchange="reviewKind=this.value;save()"><option value="visual">Visual review · send frames</option><option value="code" ${reviewKind==='code'?'selected':''}>Code review · text-only model</option></select>
 <label class=row><input type=checkbox ${withVoice?'checked':''} onchange="withVoice=this.checked;save()">Generate voice-over</label>
@@ -648,17 +655,17 @@ if(mode===2)body=`<button class="secondary" onclick="codeEditor()" style="margin
 <label class=row>Size<input name=size type=range min=40 max=150 value="${s.size}"></label><label class=row>Height<input name=y type=range min=20 max=80 value="${s.y}"></label><label class=row><input type=checkbox name=italic ${s.italic?'checked':''}>Italic last word</label>
 <button class="full primary">Apply changes</button></form><button class="secondary full" onclick="scope='Selected scene';manualSeconds=true;duration=cur().duration;tab(0)">Edit with AI</button>`
 if(mode===3||mode===4)body=audioPanel(mode===3?'music':'voice')
-if(mode===5)body=`<select onchange="skill=this.value;render()">${opts(Object.keys(skills),skill)}</select><label>Skill name</label><input id=skname value="${esc(skill)}"><label>Instructions</label><textarea rows=8 id=sktext>${esc(skills[skill])}</textarea><button class="primary full" onclick="saveSkill()">Save & activate</button><label>Import instructions (.md or .txt)</label><input type=file accept=".txt,.md" onchange="loadSkill(this.files[0])"><p>Use a new name to create a skill. Instructions are sent to the selected provider with each prompt.</p>${pluginPanel()}`
+if(mode===5)body=`${skillMenu()}<label>Skill name</label><input id=skname value="${esc(skill)}"><label>Instructions</label><textarea rows=8 id=sktext>${esc(skills[skill]||'')}</textarea><button class="primary full" onclick="saveSkill()">Save & activate</button><label>Import instructions (.md or .txt)</label><input type=file accept=".txt,.md" onchange="loadSkill(this.files[0])"><p>Use a new name to create a skill. Instructions are sent to the selected provider with each prompt.</p>${pluginPanel()}`
 panel.innerHTML='<button class="close mobile" onclick="closePanel()">'+I('close')+'</button><h2>'+tabs[mode]+(mode===2?' scene '+(sel+1):'')+'</h2>'+body
 if(mode===0)durationLabel();if(mode===2){let f=$('editForm');if(s.js)for(let k of ['effect','move','size','y','italic'])f.elements[k].closest('label').hidden=true;const read=()=>{let obj=Object.fromEntries(new FormData(f));return clean({...s,...obj,italic:f.italic.checked,...(+obj.duration!==+s.duration.toFixed(4)?{offset:0,span:0}:{})})};f.oninput=()=>{stop();let v=read();if(v.js)codeFrame(film,v,v.duration*.55).catch(e=>msg(e.message));else draw(film,v,v.duration*.55)};f.onsubmit=e=>{e.preventDefault();mark();P.scenes[sel]=read();t=start(sel)+cur().duration*.5;refresh();closePanel();msg('Scene updated')}}}
 function selectScene(i){seek(start(i)+P.scenes[i].duration*.5);tab(2)}
-function example(){manualSeconds=false;promptText='Launch a new AI course by Learn With Muhammad in Hausa. Use luminous violet waves, short bold text and a clear invitation to join.';$('brief').value=promptText;detectDuration()}
+function example(){manualSeconds=false;promptText='Launch a new AI course in Hausa. Use luminous violet waves, short bold text and a clear invitation to join.';$('brief').value=promptText;detectDuration()}
 let plugins=[],pendingPlugin
 function pluginPanel(){
- return `<h2 style="margin-top:24px">Plugins</h2><button class="secondary" onclick="$('plug').click()">${I('install')} Import plugin ZIP</button>
- <input hidden type=file id=plug accept=".zip,.json" onchange="importPlugin(this.files[0]);this.value=''">
- <p>Import plugin.json, SKILL.md and text resources. Enabled files are sent with prompts. No scripts, external actions or MCP servers run.</p>
- ${plugins.map((p,i)=>`<div class="box installed" style="margin-bottom:8px"><label class=row style="margin:4px;overflow-wrap:anywhere"><input type=checkbox ${p.enabled?'checked':''} onchange="plugins[${i}].enabled=this.checked;save()">${esc(p.name)}</label><div class=row><button onclick="inspectPlugin(${i})">${p.files.length} files</button><button class=push onclick="removePlugin(${i})">Remove</button></div></div>`).join('')}
+ return `<h2 style="margin-top:24px">Plugins</h2><button class="secondary" onclick="$('plug').click()">${I('install')} Import plugin ZIP or file</button>
+ <input hidden type=file id=plug  onchange="importPlugin(this.files[0]);this.value=''">
+ <p>Keep any file or full ZIP locally. Open a file to check its text before sharing. Plugins work independently of the active skill.</p>
+ ${plugins.map((p,i)=>`<div class="box installed" style="margin-bottom:8px"><label class=row style="margin:4px;overflow-wrap:anywhere"><input type=checkbox ${p.enabled?'checked':''} onchange="plugins[${i}].enabled=this.checked;save()">${esc(p.name)}</label><div class=row><button onclick="inspectPlugin(${i})">${p.files.length} files</button>${p.archive?`<button onclick="originalPlugin(${i})">Original</button>`:''}<button class=push onclick="removePlugin(${i})">Remove</button></div></div>`).join('')}
  <button class="secondary" onclick="examplePlugin()">Download sample ZIP</button>`
 }
 function examplePlugin(){
@@ -667,79 +674,135 @@ function examplePlugin(){
  download(new Blob([zip],{type:'application/zip'}),'Hausa-Motion.zip')
 }
 function removePlugin(i){if(confirm('Remove '+plugins[i].name+' from this browser?')){plugins.splice(i,1);save();render()}}
+let archiveDraft
+function skillMenu(){
+ return '<select aria-label="Active skill" onchange="skill=this.value;save();render()"><option value="" '+(!skill?'selected':'')+'>No skill</option>'+opts(Object.keys(skills),skill)+'</select>'
+}
+async function getOriginal(p){
+ if(archiveDraft?.id===p.archive)return archiveDraft.bytes
+ return new Uint8Array(await decrypt(await readDB(p.archive),master,p.archive))
+}
+async function originalPlugin(i){
+ const p=plugins[i]
+ try{download(new Blob([await getOriginal(p)]),p.filename)}catch{msg('Cannot read the saved file.')}
+}
 function inspectPlugin(i=-1){
- const reviewing=i<0,p=reviewing?pendingPlugin:plugins[i]
- let budget=32000
- modal(reviewing?'Review plugin':'Plugin files',`<b style="overflow-wrap:anywhere">${esc(p.name)}</b><p>${p.files.length} text files · ${p.skipped} skipped. Only checked text is sent to AI. Review it for private data.</p>
- <div id=pluginFiles>${p.files.map((f,j)=>{
- const on=f.text.length<=budget&&(!f.partial||p.files.every(x=>x.partial))
- if(on)budget-=f.text.length
- return `<div class=fileLine>${reviewing?`<input type=checkbox class=include aria-label="Include file ${j+1}" value="${j}" ${on?'checked':''} onchange="checkPlugin()">`:''}<details><summary>${esc(f.path)} <small>· ${f.text.length.toLocaleString()} chars</small></summary><pre style="white-space:pre-wrap;max-height:140px;overflow:auto;font-size:12px">${esc(f.text)}</pre></details></div>`
- }).join('')}</div>
- ${reviewing?`<small>Review selected files. Long files are split into selectable parts.</small><div id=plugActions><div id=plugStatus role=status></div><button type=button id=installPlug class="primary full">${plugins.some(x=>x.name===p.name)?'Replace & enable':'Install & enable'}</button></div>`:''}`)
- dlg.scrollTop=0
- if(reviewing){$('installPlug').onclick=installPlugin;checkPlugin()}
+ const newFile=i<0,p=newFile?pendingPlugin:plugins[i]
+ if(!newFile)pendingPlugin={...p,files:p.files.map(f=>({...f}))}
+ const files=pendingPlugin.files
+ modal(newFile?'Review plugin':'Plugin files',`<b style="overflow-wrap:anywhere">${esc(p.name)}</b>
+ <p>All ${files.length} files stay in this browser. Only checked text goes to the model when enabled. Review for secrets before sharing. Scripts never run.</p>
+ <input type=search id=fileSearch placeholder="Filter files by name" aria-label="Filter files">
+ <div id=pluginFiles></div><div id=plugActions><div id=plugStatus role=status></div>
+ <button type=button id=installPlug class="primary full">${newFile?(plugins.some(x=>x.name===p.name)?'Replace & enable':'Install & enable'):'Save selection'}</button></div>`)
+ const list=$('pluginFiles')
+ function display(){
+  let query=$('fileSearch').value.toLowerCase(),matches=[]
+  files.forEach((f,j)=>{if(f.path.toLowerCase().includes(query))matches.push(j)})
+  let start=0
+  list.replaceChildren()
+  function more(){
+   for(const j of matches.slice(start,start+100)){
+    const f=files[j],row=document.createElement('div')
+    row.className='fileLine'
+    row.innerHTML=`<input type=checkbox class=include aria-label="Share file ${j+1}" ${f.share!==false&&f.text!=null?'checked':''} ${f.text==null?'disabled':''}><details style="min-width:0;overflow-wrap:anywhere"><summary>${esc(f.path)} <small></small></summary><pre style="white-space:pre-wrap;max-height:150px;overflow:auto;font-size:12px"></pre></details>`
+    const box=row.firstChild,details=row.lastChild,label=details.querySelector('small'),pre=details.lastChild
+    const describe=()=>label.textContent=f.text!=null?'· '+f.text.length.toLocaleString()+' chars':f.local?'· Stored locally':'· Open to check text'
+    describe()
+    box.onchange=()=>{f.share=box.checked;checkPlugin()}
+    details.ontoggle=async()=>{
+     if(!details.open){pre.textContent='';return}
+     if(f.text==null&&!f.local){
+      try{readPluginText(pendingPlugin,f,await getOriginal(p))}catch{f.local=true}
+      box.disabled=f.text==null;describe()
+     }
+     pre.textContent=f.text??'Kept in the original file. Only readable UTF-8 text can be sent.'
+    }
+    list.append(row)
+   }
+   start+=100
+   if(start<matches.length){
+    const next=document.createElement('button');next.textContent='Show more files';next.onclick=()=>{next.remove();more()};list.append(next)
+   }
+  }
+  more()
+ }
+ $('fileSearch').oninput=display;display();dlg.scrollTop=0
+ $('installPlug').onclick=()=>installPlugin(newFile)
+ checkPlugin()
 }
 function checkPlugin(){
- const files=[...dlg.querySelectorAll('.include:checked')].map(e=>pendingPlugin.files[+e.value])
- const size=files.reduce((n,f)=>n+f.text.length,0),bad=!size||size>32000
- $('plugStatus').textContent=files.length+' selected · '+size.toLocaleString()+' / 32,000 characters'+(!size?' — Select a smaller file.':bad?' — Uncheck files to fit.':'')
- $('plugStatus').style.color=bad?'#ffb79e':'#97ebce';$('installPlug').disabled=bad
- return bad?null:files
+ const selected=pendingPlugin.files.filter(f=>f.share!==false&&f.text!=null)
+ const size=selected.reduce((n,f)=>n+f.text.length,0)
+ $('plugStatus').textContent=selected.length+' shared · '+size.toLocaleString()+' characters'+(size>32000?' · Check your model’s input limit.':'')
 }
-async function installPlugin(){
- const files=checkPlugin(),btn=$('installPlug')
- if(!files||btn.disabled)return
- let p={...pendingPlugin,files,enabled:true,skipped:pendingPlugin.skipped+pendingPlugin.files.length-files.length}
+async function installPlugin(newFile){
+ const btn=$('installPlug'),p={...pendingPlugin,enabled:newFile||pendingPlugin.enabled}
  const prev=plugins,index=plugins.findIndex(x=>x.name===p.name)
- btn.disabled=true;btn.textContent='Installing…'
+ btn.disabled=true;btn.textContent='Saving…'
  try{
- plugins=plugins.slice();plugins[index<0?plugins.length:index]=p
- if(!await flushSave())throw Error()
- if(!btn.isConnected)return
- pendingPlugin=null;dlg.close();render();msg(p.name+' installed and enabled')
- panel.querySelectorAll('.installed')[index<0?plugins.length-1:index]?.scrollIntoView({block:'center'})
+  plugins=plugins.slice();plugins[index<0?plugins.length:index]=p
+  if(!await flushSave())throw Error()
+  if(!btn.isConnected)return
+  pendingPlugin=archiveDraft=null;dlg.close();render();msg(p.name+(newFile?' installed and enabled':' saved'))
+  panel.querySelectorAll('.installed')[index<0?plugins.length-1:index]?.scrollIntoView({block:'center'})
  }catch{
- plugins=prev;btn.disabled=false;btn.textContent='Try again'
- if($('plugStatus'))$('plugStatus').textContent=conflict?'A newer save exists. Reload and import again.':'Install failed. Check that browser storage is available.'
+  plugins=prev;btn.disabled=false;btn.textContent='Try again'
+  if($('plugStatus'))$('plugStatus').textContent=conflict?'A newer save exists. Reload and import again.':'Could not save. Check available browser storage.'
  }
+}
+function readPluginText(p,f,bytes){
+ // The original remains intact even when an entry cannot be previewed.
+ if(f.size>8*1024*1024){f.local=true;return}
+ let raw=bytes
+ if(p.zip){
+  let n=-1
+  const data=fflate.unzipSync(bytes,{filter:e=>++n===f.entry&&e.name===f.path&&e.name!=='__proto__'})
+  raw=data[f.path]
+ }
+ if(!(raw instanceof Uint8Array)||raw.includes(0)){f.local=true;return}
+ f.text=new TextDecoder('utf-8',{fatal:true}).decode(raw)
 }
 async function importPlugin(file){
  if(!file)return
  try{
- if(file.size>5000000)throw Error('ZIP must be under 5 MB.')
  const bytes=new Uint8Array(await file.arrayBuffer())
- let count=0,totalBytes=0,items
- if(/\.json$/i.test(file.name)){count=1;items={'plugin.json':bytes}}
- else items=fflate.unzipSync(bytes,{filter:e=>{
- if(++count>250)throw Error('Too many ZIP entries.')
- if(e.name.length>220||/(^|[\\/])(\.\.|__MACOSX|\.git|node_modules|__proto__|constructor|prototype|\.env[^/]*)[\\/]|^[/\\]|(^|\/)(\.mcp|mcp|secrets?|credentials?|auth|settings)\.json$/i.test(e.name)||! /\.(md|txt|json|yaml|yml)$/i.test(e.name))return false
- if(e.originalSize>160000)return false
- totalBytes+=e.originalSize;if(totalBytes>1000000)throw Error('Text resources exceed 1 MB.')
- return true}})
- let files=Object.entries(items).filter(([,v])=>v.length&&v.length<=160000).map(([path,v])=>({path,text:new TextDecoder().decode(v)}))
- const manifest=files.find(f=>/(^|\/)(plugin|ai-plugin|manifest)\.json$/i.test(f.path))
- if(!manifest&&!files.some(f=>/(^|\/)SKILL\.md$/i.test(f.path)))throw Error('Include plugin.json, ai-plugin.json, manifest.json or SKILL.md.')
- let m=manifest?JSON.parse(manifest.text):{}
- const name=str(m.name||m.name_for_human||m.displayName||file.name.replace(/\.[^.]+$/,''),80)
- files.sort((a,b)=>Number(b===manifest)-Number(a===manifest)||Number(/SKILL[.]md$/i.test(b.path))-Number(/SKILL[.]md$/i.test(a.path)))
- const parts=files.flatMap(f=>{
- if(f.text.length<=32000)return [f]
- const chunks=[]
- for(let i=0;i<f.text.length;){
- let end=Math.min(i+16000,f.text.length)
- if(end<f.text.length&&/[\uD800-\uDBFF]/.test(f.text[end-1]))end--
- chunks.push({path:f.path+' (part '+(chunks.length+1)+')',text:f.text.slice(i,end),partial:true})
- i=end
+ const p={filename:file.name,archive:uid(),zip:/[.]zip$/i.test(file.name),files:[],name:file.name.replace(/[.][^.]+$/,'')||file.name}
+ archiveDraft={id:p.archive,bytes}
+ if(p.zip){
+  let entry=-1
+  fflate.unzipSync(bytes,{filter:e=>{
+   entry++
+   if(!e.name.endsWith('/'))p.files.push({path:e.name,size:e.originalSize,entry,share:false})
+   return false
+  }})
+ }else p.files.push({path:file.name,size:file.size,share:false})
+ if(!p.files.length)throw Error('This ZIP has no files.')
+ const manifest=f=>/(^|[/\\])(plugin|ai-plugin|manifest)[.]json$/i.test(f.path)
+ const instructions=f=>manifest(f)||/(^|[/\\])SKILL[.]md$/i.test(f.path)
+ p.files.sort((a,b)=>Number(instructions(b))-Number(instructions(a)))
+ let budget=1000000
+ for(const f of p.files){
+  if(p.zip&&(!instructions(f)||f.size>budget))continue
+  budget-=f.size
+  try{
+   readPluginText(p,f,bytes)
+   if(f.text==null)continue
+   f.share=instructions(f)||(!p.zip&&/[.]json$/i.test(file.name))
+   if(manifest(f)||!p.zip){
+    const m=JSON.parse(f.text)
+    p.name=str(m.name||m.name_for_human||m.displayName||p.name,100)
+   }
+  }catch{if(f.text==null)f.local=true}
  }
- return chunks
- })
- pendingPlugin={name,files:parts,skipped:count-files.length};inspectPlugin()
- }catch(e){msg(e instanceof SyntaxError?'Invalid plugin JSON':e.message||'Could not read ZIP')}
+ pendingPlugin=p;inspectPlugin()
+ }catch(e){msg(e.message||'Could not read this file')}
 }
-function pluginContext(){return plugins.filter(p=>p.enabled).map(p=>'\nPlugin '+p.name+'\n'+p.files.map(f=>f.path+'\n'+f.text).join('\n')).join('\n')}
-
-function saveSkill(){let k=$('skname').value.trim().slice(0,50);if(!k||!$('sktext').value.trim()||k in Object.prototype)return msg('Enter a valid name and instructions');skills[k]=$('sktext').value.slice(0,6000);skill=k;save();tab(0)}
+function pluginContext(){return plugins.filter(p=>p.enabled).map(p=>{
+ const text=p.files.filter(f=>f.share!==false&&f.text).map(f=>f.path+'\n'+f.text).join('\n')
+ return text?'\nPlugin '+p.name+'\n'+text:''
+}).join('')}
+function saveSkill(){let k=$('skname').value.trim().slice(0,50);if(!k||k==='No skill'||!$('sktext').value.trim()||k in Object.prototype)return msg('Enter a valid name and instructions');skills[k]=$('sktext').value.slice(0,6000);skill=k;save();tab(0)}
 async function loadSkill(f){if(f){$('skname').value=f.name.replace(/\.[^.]*$/,'');$('sktext').value=await f.slice(0,6000).text()}}
 function lanes(){for(let k of ['music','voice']){let v=tracks[k];$(k).innerHTML='<button onclick="tab('+(k==='music'?3:4)+')" '+(v?'class="'+(k==='music'?'sound':'voice')+'" style="position:absolute;left:'+v.start/(total()||1)*100+'%;width:'+(audioLength(v)-v.trim)/(total()||1)*100+'%"':'')+'>'+I(k)+' '+(v?esc(v.name):'Add '+(k==='music'?'music':'voice-over'))+'</button>'}}
 function audioPanel(k){let v=tracks[k];return `<label>Import ${k} from device</label><input type=file accept="audio/*" onchange="importAudio('${k}',this.files[0])">${v?`<p>${esc(v.name)} · ${audioLength(v).toFixed(1)}s</p><label>Volume</label><input type=range min=0 max=1 step=.01 value="${v.vol}" oninput="tracks['${k}'].vol=+this.value;sync();deferSave()">${['start','trim'].map((a,i)=>'<label>'+['Timeline start','Trim from beginning'][i]+' (s)</label><input type=number step=.1 min=0 value="'+v[a]+'" onchange="adjust(\''+k+'\',\''+a+'\',this.value)">').join('')}<button class="secondary full" onclick="delete tracks['${k}'];save();sync();render();lanes()">Remove audio</button>`:''}
@@ -807,7 +870,7 @@ function settings(){expired();
  $('vm').value=voiceModel;$('ek').value=vk;$('ev').value=vid;changeSlot(slot)
 }
 function abortLookup(){clearTimeout(lookupTimer);lookup?.abort();lookup=null}
-dlg.onclose=()=>{if(!dlg.open){cancelVoiceList();abortLookup();drafts=[];dlg.replaceChildren()}}
+dlg.onclose=()=>{if(!dlg.open){cancelVoiceList();abortLookup();drafts=[];pendingPlugin=archiveDraft=null;dlg.replaceChildren()}}
 async function clearKeys(){clearMemory();if(!await flushSave()){$('saveWarning').textContent='Storage error. Could not clear keys on disk.';return}dlg.close();render();msg('Keys cleared')}
 function changeSlot(i){
  abortLookup();slot=i;let p=drafts[i];$('provider').innerHTML=providerOptions(drafts,i)
@@ -974,7 +1037,7 @@ if(!Number.isFinite(duration)||duration<1||duration>180){$('seconds')?.focus();r
 if(!promptText.trim())return msg('Enter a motion prompt first')
 if(expired()||!profile().key||!profile().model||withVoice&&!vk)return settings();save()
 let single=scope==='Selected scene'&&!!cur(),d=duration
-let spec=customSpec+' Canvas ratio '+P.ratio+' longest edge 1280 px. Total '+d+' seconds; 0.25 to 180 per scene. Keep visible motion throughout the entire requested length, using normalized p for timing. '+(single?'Return exactly one scene. Revise this scene '+JSON.stringify(cur()):'Use 1-8 scenes.')+' Skill: '+skills[skill]+pluginContext()+' Request: '+promptText.slice(0,5000)+professionalBrief(d)
+let spec=customSpec+' Canvas ratio '+P.ratio+' longest edge 1280 px. Total '+d+' seconds; 0.25 to 180 per scene. Keep visible motion throughout the entire requested length, using normalized p for timing. '+(single?'Return exactly one scene. Revise this scene '+JSON.stringify(cur()):'Use 1-8 scenes.')+(skill?' Skill: '+skills[skill]:'')+pluginContext()+' Request: '+promptText.slice(0,5000)+professionalBrief(d)
 job(async()=>{busy('Designing scenes…');let scenes=await askModel(spec);if(single)scenes=scenes.slice(0,1);fit(scenes,d)
 let report='Motion generated'
 busy('Rendering custom code…')

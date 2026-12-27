@@ -1,4 +1,4 @@
-# PromptMotion 0.5 • https://promptmotion-nine.vercel.app/
+# PromptMotion 0.6 • https://promptmotion-nine.vercel.app/
 
 A AI Studio, provider da ka zaɓa zai rubuta HTML, CSS da Canvas JavaScript dangane da prompt.
 Zaɓi scene → Edit → Edit scene code → Test & apply don gyara code.
@@ -37,10 +37,14 @@ HTTPS mai static files, ko localhost a wayar kanta.
    ElevenLabs na karɓar rubutun narration na duka project. Waɗannan suna buƙatar
    intanet kuma providers na iya cajar kuɗi. Wasu browsers ko providers na iya
    hana direct API requests. Kada ka saka sirri a prompt ko skill.
-6. Skills → Import plugin ZIP. Zaɓi fayiloli ka duba su kafin Install & enable.
-   Ana karanta plugin.json, ai-plugin.json, manifest.json ko SKILL.md da
-   fayilolin .txt, .md, .yaml, .yml da .json. Ba a gudanar da scripts ko MCP.
-   Iyakar ZIP ita ce 5 MB, entries 250, haruffa 32,000 da aka zaɓa a plugin.
+6. Zaɓi No skill a AI Studio ko Skills idan ba ka son amfani da skill.
+   Za ka iya kashe plugins daban ta cire alamar zaɓi daga sunayensu.
+   Skills → Import plugin ZIP or file yana adana kowane nau’in fayil a browser.
+   Ba a iyakance yawan fayiloli ba. Ana buƙatar isasshen sarari a na’urarka.
+   Buɗe sunan fayil don ganin rubutu, ka zaɓi abin da AI zai karanta kafin
+   Install & enable. Ana iya karanta UTF-8 har 8 MiB a kowane fayil.
+   Danna Original don sauke cikakken ZIP. Don dawo da fayilolin da aka tsallake
+   a tsohuwar siga, sake shigar da ZIP ɗin ka danna Replace & enable.
    Download sample ZIP zai samar da misalin Hausa Motion a na'urarka.
    Settings → Motion provider. Saka keys ɗaya bayan ɗaya, danna Save & use
    provider. Za ka iya sauya provider ko model daga AI Studio. Idan babu jerin

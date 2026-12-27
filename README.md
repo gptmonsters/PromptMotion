@@ -31,7 +31,7 @@ Try the same project shown above. It has three four-second scenes, no external a
 | **Timeline** | Scrub, zoom, split, duplicate, delete, keep a range or trim audio along with the video. |
 | **Audio & Voice** | Import music and recorded narration, adjust their starting positions and levels, or synthesize speech with ElevenLabs. |
 | **AI Studio** | Generate a full project or revise one selected scene. Set **Seconds** (1–180) or type a duration in your prompt. Choose visual or code review. |
-| **Skills** | Reuse style instructions and import selected text files from a plugin ZIP. |
+| **Skills** | Choose a style or **No skill**. Store full plugin ZIPs and share only selected text with AI. |
 | **My projects** | Keep separate projects and audio in this browser, set a local password and save scene JSON. |
 
 <p align="center">

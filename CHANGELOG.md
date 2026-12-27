@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6
+
+- Keep complete plugin uploads, remove file count and extension restrictions and add search, editable text selection and original downloads.
+- Add **No skill** and retire the default Learn With Muhammad skill while preserving user edits.
+
 ## 0.5
 
 - Show ZIP selection limits, support long text in parts and confirm plugin installation or replacement.
