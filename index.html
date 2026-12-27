@@ -1,6 +1,6 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=theme-color content="#101014"><title>PromptMotion</title><link rel=manifest href="./manifest.webmanifest"><style>
 *{box-sizing:border-box}body{margin:0;background:#0b0b0e;color:#f4f3f9;font:14px Arial,sans-serif;--line:#2a292f;--soft:#a7a6b3;--v:#aa90ff;color-scheme:dark;display:grid;height:100dvh;grid-template-rows:60px minmax(0,1fr) clamp(215px,30vh,320px);overflow:hidden}
-button,select,input,textarea{font:inherit;color:inherit;accent-color:#9974ff}button,select{cursor:pointer}button{background:none;border:0;padding:9px;display:inline-flex;gap:8px;align-items:center;justify-content:center;border-radius:8px;white-space:nowrap}button:hover{background:#ffffff11}button:disabled{opacity:.35;cursor:default}svg{width:19px;height:19px;flex:none;vertical-align:middle}header,.bar,.row,footer,nav{display:flex;align-items:center;gap:9px}header,.bar,footer{padding:0 18px}header,nav,aside,section,footer,dialog{background:#141418}header,.bar{border-bottom:1px solid var(--line)}b{font-size:18px;letter-spacing:-.7px}.brand{display:flex;align-items:center;gap:9px;margin-right:16px}.logo{width:32px;height:32px}.push{margin-left:auto}.divider{height:20px;width:1px;background:#34333a;margin:0 6px}.primary,button.primary:hover{background:linear-gradient(115deg,#9269fc,#7546ee);font-weight:bold;color:white;padding:11px 17px}.primary:hover{filter:brightness(1.12)}main{display:grid;grid-template-columns:78px 312px 1fr;min-height:0}nav,aside{border-right:1px solid var(--line)}nav{flex-direction:column;padding:14px 6px;gap:6px}nav button,footer button{font-size:11px;color:var(--soft);flex-direction:column;width:100%;padding:13px 4px}nav svg,footer svg{width:21px;height:21px}button.on{color:#b69aff;background:#956dff1c}aside{overflow:auto;padding:20px;scrollbar-width:thin}h2{font-size:18px;letter-spacing:-.45px;margin:0 0 20px}label,.label{display:block;margin:17px 0 8px;font-size:13px;font-weight:500}small,p,.muted{font-size:12px;color:var(--soft);line-height:1.55}input:not([type=checkbox],[type=range]),select,textarea,.box,.secondary{background:#202026;border:1px solid #35343e;border-radius:9px;padding:11px;width:100%;min-width:0}textarea{resize:vertical;line-height:1.5;min-height:82px}textarea::placeholder,input::placeholder{color:#92919d}input:focus,textarea:focus,select:focus{outline:1px solid #a785ff}.box{padding:8px}.box textarea{background:none;border:0;min-height:112px;padding:5px;outline:none}.box button{color:#bca6ff;font-size:12px;padding:5px}.full{width:100%;margin-top:16px}.row>*{min-width:0}.row>label{flex:1}.row select{margin-top:7px}.row input[type=checkbox]{width:18px;height:18px;margin:0}.row input[type=range]{flex:1}#screen{min-width:0;min-height:0;display:grid;grid-template-rows:44px 1fr 53px}.viewer{min-height:0;display:grid;place-items:center;padding:4px 18px;container-type:size}#film{width:min(calc(100cqh * var(--r)),100cqw);border-radius:5px;display:block}#film:fullscreen{width:100%;height:100%;object-fit:contain;background:black}.controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 18px;font-size:12px;font-variant-numeric:tabular-nums}.controls>.row:last-child{justify-self:end}.controls button{padding:7px}#play{background:#ecebf2;color:#141418;border-radius:50%;width:35px;height:35px}section{min-width:0;border-top:1px solid var(--line);display:grid;grid-template-rows:46px 1fr}.bar{gap:4px;padding:0 12px}.bar button{font-size:12px}#scroll{overflow:auto;position:relative;scrollbar-width:thin}#timeline{margin:0 18px;position:relative;touch-action:pan-x;user-select:none}#ticks{height:32px;display:flex;justify-content:space-between;color:#a9a8b4;font:11px monospace;align-items:center}#ticks i{height:4px;background:#484850;width:1px}#clips{display:flex;height:clamp(54px,8vh,87px)}.clip{border-radius:7px;position:relative;overflow:hidden;min-width:0;border:2px solid #141418;background-size:auto 100%;padding:0;justify-content:start}.clip:hover{background-color:transparent}.clip.active{border-color:#bb9aff}.clip span{background:#100d1dcc;border-radius:4px;padding:4px 6px;font-size:11px;margin:6px;align-self:end;overflow:hidden;text-overflow:ellipsis}.lane{height:34px;margin-top:5px;background:#1c1c22;color:#a19fac;border-radius:6px;position:relative;overflow:hidden}.lane button{font-size:12px;padding:7px 12px;max-width:100%;overflow:hidden}.sound{background:#214139;color:#82ebca}.voice{background:#292647;color:#bab0ff}#head{position:absolute;top:6px;bottom:-5px;width:2px;background:white;pointer-events:none;box-shadow:0 0 4px #000}#head:before{content:'';position:absolute;width:12px;height:15px;left:-5px;background:white;clip-path:polygon(0 0,100% 0,100% 65%,50% 100%,0 65%)}footer,.mobile,[hidden]{display:none!important}dialog{border:1px solid #38373d;color:white;width:min(420px,94vw);border-radius:16px;padding:23px}dialog::backdrop{background:#000a}#toast{position:fixed;bottom:14%;left:50%;transform:translateX(-50%);z-index:12;background:#32303f;box-shadow:0 6px 24px #0008;padding:13px 18px;border-radius:10px;max-width:90%;width:max-content}#busy{position:fixed;inset:0;background:#090911de;z-index:20;display:grid;place-content:center;justify-items:center;gap:20px}#name{overflow:hidden;text-overflow:ellipsis;max-width:28vw}.chip{background:#222228;color:#c8c7d3;font-size:12px}.close{float:right;padding:2px}.scene{white-space:normal;text-align:left;justify-content:start;margin-bottom:6px;overflow-wrap:anywhere}input[type=color]{height:42px}#zoom{width:95px}
+button,select,input,textarea{font:inherit;color:inherit;accent-color:#9974ff}button,select{cursor:pointer}button{background:none;border:0;padding:9px;display:inline-flex;gap:8px;align-items:center;justify-content:center;border-radius:8px;white-space:nowrap}button:hover{background:#ffffff11}button:disabled{opacity:.35;cursor:default}svg{width:19px;height:19px;flex:none;vertical-align:middle}header,.bar,.row,footer,nav{display:flex;align-items:center;gap:9px}header,.bar,footer{padding:0 18px}header,nav,aside,section,footer,dialog{background:#141418}header,.bar{border-bottom:1px solid var(--line)}b{font-size:18px;letter-spacing:-.7px}.brand{display:flex;align-items:center;gap:9px;margin-right:16px}.logo{width:32px;height:32px}.push{margin-left:auto}.divider{height:20px;width:1px;background:#34333a;margin:0 6px}.primary,button.primary:hover{background:linear-gradient(115deg,#9269fc,#7546ee);font-weight:bold;color:white;padding:11px 17px}.primary:hover{filter:brightness(1.12)}main{display:grid;grid-template-columns:78px 312px 1fr;min-height:0}nav,aside{border-right:1px solid var(--line)}nav{flex-direction:column;padding:14px 6px;gap:6px}nav button,footer button{font-size:11px;color:var(--soft);flex-direction:column;width:100%;padding:13px 4px}nav svg,footer svg{width:21px;height:21px}button.on{color:#b69aff;background:#956dff1c}aside{overflow:auto;padding:20px;scrollbar-width:thin}h2{font-size:18px;letter-spacing:-.45px;margin:0 0 20px}label,.label{display:block;margin:17px 0 8px;font-size:13px;font-weight:500}small,p,.muted{font-size:12px;color:var(--soft);line-height:1.55}input:not([type=checkbox],[type=range]),select,textarea,.box,.secondary{background:#202026;border:1px solid #35343e;border-radius:9px;padding:11px;width:100%;min-width:0}textarea{resize:vertical;line-height:1.5;min-height:82px}textarea::placeholder,input::placeholder{color:#92919d}input:focus,textarea:focus,select:focus{outline:1px solid #a785ff}.box{padding:8px}.box textarea{background:none;border:0;min-height:112px;padding:5px;outline:none}.box button{color:#bca6ff;font-size:12px;padding:5px}.full{width:100%;margin-top:16px}.row>*{min-width:0}.row>label{flex:1}.row select{margin-top:7px}.row input[type=checkbox]{width:18px;height:18px;margin:0}.row input[type=range]{flex:1}#screen{min-width:0;min-height:0;display:grid;grid-template-rows:44px 1fr 53px}.viewer{min-height:0;display:grid;place-items:center;padding:4px 18px;container-type:size}#film{width:min(calc(100cqh * var(--r)),100cqw);border-radius:5px;display:block}#film:fullscreen{width:100%;height:100%;object-fit:contain;background:black}.controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 18px;font-size:12px;font-variant-numeric:tabular-nums}.controls>.row:last-child{justify-self:end}.controls button{padding:7px}#play{background:#ecebf2;color:#141418;border-radius:50%;width:35px;height:35px}section{min-width:0;border-top:1px solid var(--line);display:grid;grid-template-rows:46px 1fr}.bar{gap:4px;padding:0 12px}.bar button{font-size:12px}#scroll{overflow:auto;position:relative;scrollbar-width:thin}#timeline{margin:0 18px;position:relative;touch-action:pan-x;user-select:none}#ticks{height:32px;display:flex;justify-content:space-between;color:#a9a8b4;font:11px monospace;align-items:center}#ticks i{height:4px;background:#484850;width:1px}#clips{display:flex;height:clamp(54px,8vh,87px)}.clip{border-radius:7px;position:relative;overflow:hidden;min-width:0;border:2px solid #141418;background-size:auto 100%;padding:0;justify-content:start}.clip:hover{background-color:transparent}.clip.active{border-color:#bb9aff}.clip span{background:#100d1dcc;border-radius:4px;padding:4px 6px;font-size:11px;margin:6px;align-self:end;overflow:hidden;text-overflow:ellipsis}.lane{height:34px;margin-top:5px;background:#1c1c22;color:#a19fac;border-radius:6px;position:relative;overflow:hidden}.lane button{font-size:12px;padding:7px 12px;max-width:100%;overflow:hidden}.sound{background:#214139;color:#82ebca}.voice{background:#292647;color:#bab0ff}#head{position:absolute;top:6px;bottom:-5px;width:2px;background:white;pointer-events:none;box-shadow:0 0 4px #000}#head:before{content:'';position:absolute;width:12px;height:15px;left:-5px;background:white;clip-path:polygon(0 0,100% 0,100% 65%,50% 100%,0 65%)}footer,.mobile,[hidden]{display:none!important}dialog{border:1px solid #38373d;color:white;width:min(420px,94vw);border-radius:16px;padding:23px}dialog::backdrop{background:#000a}#toast{pointer-events:none;position:fixed;bottom:14%;left:50%;transform:translateX(-50%);z-index:12;background:#32303f;box-shadow:0 6px 24px #0008;padding:13px 18px;border-radius:10px;max-width:90%;width:max-content}#busy{position:fixed;inset:0;background:#090911de;z-index:20;display:grid;place-content:center;justify-items:center;gap:20px}#name{overflow:hidden;text-overflow:ellipsis;max-width:28vw}.chip{background:#222228;color:#c8c7d3;font-size:12px}.close{float:right;padding:2px}.scene{white-space:normal;text-align:left;justify-content:start;margin-bottom:6px;overflow-wrap:anywhere}input[type=color]{height:42px}#zoom{width:95px}
 @media(max-width:940px){main{grid-template-columns:70px 260px 1fr}aside{padding:14px}.wide{display:none}.controls{padding:0 8px}}
 @media(max-width:760px),(max-height:540px){body{grid-template-rows:51px 1fr min(29dvh,229px) 66px}main{display:grid;grid-template-columns:1fr}nav,.desk,.wide{display:none!important}footer,.mobile{display:flex!important}footer{border-top:1px solid var(--line);gap:0;padding:0 3px}footer button{gap:5px}aside{display:none;position:fixed;bottom:0;left:0;right:0;max-height:78dvh;z-index:5;border-radius:20px 20px 0 0;padding:20px 20px 30px;box-shadow:0 -30vh 0 40vh #0008}aside.open{display:block}header{padding:0 9px;gap:3px}.brand{margin:0;gap:4px}.logo{width:26px}b{font-size:15px}header button{padding:7px}header .primary{padding:8px 11px;font-size:12px}.viewer{padding:2px 8px}.controls{font-size:10px}.controls button{padding:5px}.bar{padding:0 6px;gap:0}.bar button{padding:8px}#zoom{width:53px}section{grid-template-rows:39px 1fr}#screen{grid-template-rows:36px 1fr 45px}#ticks{height:26px}.lane{height:29px}.lane button{padding:4px 10px}#toast{bottom:auto;top:8%}#clips{height:53px}}
 @media(max-height:540px){body{grid-template-rows:42px 1fr 51px;grid-template-columns:55% 45%}header,footer{grid-column:1/-1}footer button{flex-direction:row}#zoom{display:none}}
@@ -11,10 +11,11 @@ button,select,input,textarea{font:inherit;color:inherit;accent-color:#9974ff}but
 .bar{overflow-x:auto;scrollbar-width:thin}#cutButton{color:#c7afff;background:#32284b}
 @media(max-width:450px){.bar button{padding:6px}.bar .divider{margin:0 2px}#zoom{width:38px}.bar #cutButton{padding:6px 9px}}
 dialog{max-height:91dvh;overflow-y:auto}dialog summary{cursor:pointer}#cutWarning,#problem,#unlockErr{color:#e3caff}
-body:has(#nl-badge-frame){height:calc(100dvh - 64px)}body:has(#nl-badge-frame) aside.open{bottom:64px;max-height:min(78dvh,calc(100dvh - 70px))}</style>
+body:has(#nl-badge-frame){height:calc(100dvh - 64px)}body:has(#nl-badge-frame) aside.open{bottom:64px;max-height:min(78dvh,calc(100dvh - 70px))}#pluginFiles{max-height:40dvh;overflow:auto;margin-bottom:10px}.fileLine{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid var(--line)}.fileLine input{width:20px;height:20px;flex:none;margin:0}.fileLine details{min-width:0;overflow-wrap:anywhere}#plugActions{position:sticky;bottom:0;background:#141418;padding:10px 0}#plugStatus,#saveWarning{font-size:13px;line-height:1.5}#saveWarning{color:#ffbda8}#period,#protect input{margin-top:8px}#unitTTL{margin:0}#useTime{white-space:normal}#ticks{position:relative}#ticks span{position:absolute;transform:translateX(-45%)}#ticks span:first-child{transform:none}#ticks .endTime{right:0;transform:none;color:#d7c7ff}#clips{position:relative}.clip{flex:none;touch-action:pan-x}.handle{display:none;position:absolute;top:0;bottom:0;width:min(19px,29%);cursor:ew-resize;touch-action:none;background:#9474ef;z-index:3;align-items:center;justify-content:center}.handle:after{content:'';border-left:2px solid white;border-right:2px solid white;width:2px;height:18px;border-radius:2px}.left{left:0}.right{right:0}.clip.active .handle{display:flex}.clip.active span{margin-left:21px;max-width:calc(100% - 40px)}.clip.active:after{content:attr(data-seconds);position:absolute;top:2px;left:21px;font-size:10px;background:#141418cc;border-radius:4px;padding:2px 4px;pointer-events:none}.clip.dragging{opacity:.86;overflow:visible;z-index:5}#dragLabel{position:fixed;bottom:34%;left:50%;transform:translateX(-50%);background:#653ccf;padding:9px 15px;border-radius:12px;pointer-events:none;white-space:nowrap;z-index:10}#ticks{cursor:crosshair}.timeRow{display:flex;align-items:center;justify-content:space-between}#head{z-index:4}#length{white-space:nowrap}.installed{outline:1px solid #514273}
+</style>
 <body class=locked><header><div class=brand><svg class=logo viewBox="0 0 36 36"><path fill="#9e78ff" d="M2 5Q2 0 7 3L28 15Q33 18 28 21L7 33Q2 36 2 31L2 23L12 18L2 13Z"/><path stroke="#eee6ff" stroke-width="4" stroke-linecap="round" d="M16 5L33 15"/></svg><b>PromptMotion</b></div><span class="divider desk"></span><button id=name class=desk onclick="projects()"></button><small id=saved class=wide></small><button class=push onclick="projects()" data-i=folder title="Project files"></button><button onclick="install()" data-i=install title="Install app"></button><button onclick="settings()" data-i=settings title="API settings"></button><button class=primary onclick="exportsUI()">Export <i data-i=export></i></button></header>
 <main><nav></nav><aside></aside><div id=screen><div class="row" style="padding:0 14px"><small>Preview</small><button class="chip push" id=ratio onclick="format()"></button></div><div class=viewer><div id=blank><b>Blank project</b><small>Add your first scene or start with a prompt.</small><div class=row><button class=chip onclick="add()">+ Scene</button><button class=primary onclick="tab(0);$('brief').focus()">AI Studio</button></div></div><canvas id=film></canvas></div><div class=controls><div><span id=clock></span> <span class=muted id=length></span></div><div class=row><button data-i=prev title="Previous scene" onclick="jump(-1)"></button><button id=play title="Play or pause" onclick="toggle()"></button><button data-i=next title="Next scene" onclick="jump(1)"></button></div><div class=row><button id=mute title="Mute preview" onclick="muted=!muted;sync()"></button><button data-i=expand title="Fullscreen" onclick="film.requestFullscreen?.()"></button></div></div></div></main>
-<section><div class=bar><button id=undo data-i=undo title=Undo onclick="historyStep(-1)"></button><button id=redo data-i=redo title=Redo onclick="historyStep(1)"></button><span class=divider></span><button onclick="split()" title=Split><i data-i=cut></i><span class=wide>Split</span></button><button id=cutButton title="Trim timeline" onclick="cutWindow()">Trim</button><button onclick="duplicate()" data-i=copy title=Duplicate></button><button onclick="removeScene()" data-i=trash title=Delete></button><button onclick="add()" data-i=plus title="Add scene"></button><div class=push></div><button data-i=minus onclick="scaleBy(-.5)" title="Zoom out"></button><input aria-label="Timeline zoom" type=range id=zoom min=1 max=8 step=.5 value=1 oninput="zoomTo()"><button data-i=plus onclick="scaleBy(.5)" title="Zoom in"></button></div><div id=scroll><div id=timeline><div id=ticks></div><div id=clips></div><div class=lane id=music></div><div class=lane id=voice></div><div id=head></div></div></div></section><footer></footer><dialog id=dlg></dialog><div id=toast hidden></div><div id=busy hidden><b id=statusText></b><button class=secondary onclick="cancelJob()">Cancel</button></div>
+<section><div class=bar><button id=undo data-i=undo title=Undo onclick="historyStep(-1)"></button><button id=redo data-i=redo title=Redo onclick="historyStep(1)"></button><span class=divider></span><button onclick="split()" title=Split><i data-i=cut></i><span class=wide>Split</span></button><button id=cutButton title="Trim timeline" onclick="cutWindow()">Trim</button><button onclick="duplicate()" data-i=copy title=Duplicate></button><button onclick="removeScene()" data-i=trash title=Delete></button><button onclick="add()" data-i=plus title="Add scene"></button><div class=push></div><button data-i=minus onclick="scaleBy(-.5)" title="Zoom out"></button><input aria-label="Timeline zoom" type=range id=zoom min=1 max=8 step=.5 value=1 oninput="zoomTo()"><button data-i=plus onclick="scaleBy(.5)" title="Zoom in"></button></div><div id=scroll><div id=timeline><div id=ticks></div><div id=clips></div><div class=lane id=music></div><div class=lane id=voice></div><div id=head></div></div></div></section><footer></footer><dialog id=dlg></dialog><div id=dragLabel hidden></div><div id=toast hidden></div><div id=busy hidden><b id=statusText></b><button class=secondary onclick="cancelJob()">Cancel</button></div>
 <script>
 /* fflate 0.8.2
 MIT License
@@ -56,7 +57,7 @@ return items.slice(0,24).filter(Boolean).map(v=>({kind:pick(['circle','ring','re
 function clean(s){return {html:str(s.html,16000),css:str(s.css,16000),js:str(s.js,50000),shapes:shapes(s.shapes),title:str(s.title),sub:str(s.sub,150),tag:str(s.tag,38),duration:clamp(+s.duration||4,.25,180),color:/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#9360ff',effect:pick(effects,s.effect),move:pick(moves,s.move),size:clamp(+s.size||100,40,150),y:clamp(+s.y||50,20,80),script:str(s.script,500),italic:s.italic!==false,offset:clamp(+s.offset||0,0,600),span:clamp(+s.span||0,0,600)}}
 let sample=[['Beyond limits.','A new dimension of creativity','#9454ff'],['Find your rhythm.','Every detail in motion','#37ceea'],['Make it yours.','Shape your own story','#fc63ae'],['Start today.','Learn With Muhammad','#ff9358']].map(([title,sub,color],i)=>clean({title,sub,color,effect:effects[i],move:moves[i],tag:'M O T I O N   /   0'+(i+1),duration:4}))
 let P={name:'Beyond limits',ratio:'16:9',scenes:sample},t=1.5,sel=0,mode=0,playing=false,muted=false,undo=[],redo=[],promptText='',skill='Cinematic minimal',skills={'Cinematic minimal':'Minimal typography, luminous gradients and concise cinematic phrasing.','Kinetic type':'Quick cuts, bold short lines, alternating motion.','Learn With Muhammad':'Hausa teaching with clean glowing gradients and clear examples.'},auto=true,withVoice=false,scope='Full project',duration=16
-const cur=()=>P.scenes[sel],start=i=>P.scenes.slice(0,i).reduce((a,s)=>a+s.duration,0),total=()=>start(P.scenes.length),locate=x=>{let i=0;while(i<P.scenes.length-1&&start(i+1)<=x)i++;return i}
+const cur=()=>P.scenes[sel],start=i=>P.scenes.slice(0,i).reduce((a,s)=>a+s.duration,0),total=()=>Math.round(start(P.scenes.length)*1e6)/1e6,locate=x=>{let i=0;while(i<P.scenes.length-1&&start(i+1)<=x)i++;return i}
 // The opaque frame only receives scene code and timing. Its worker owns the JS canvas.
 function workerMain(){
  let program,prev,canvas
@@ -180,21 +181,72 @@ async function applyCode(button){
  mark();P.scenes[sel]=s;t=start(sel)+s.duration*.5;dlg.close();refresh();closePanel()
  }catch(e){if($('codeError'))$('codeError').textContent=e.message}finally{button.disabled=false}
 }
-async function sampleFrames(scenes,review){
- const frames=[],errors=[],c=document.createElement('canvas');dimensions(c,384)
+let manualSeconds=false,reviewKind='visual'
+function parseSeconds(text){
+ const m=text.toLowerCase().match(/(?:^|[^\p{L}\d.])(\d+(?:\.\d+)?)\s*[-–]?\s*(minutes?|mins?|m|seconds?|secs?|s|da[ƙk]i[ƙk]a|sakan(?:ni)?|sakwan|mint(?:i|una))(?![\p{L}])/u)
+ const h=text.toLowerCase().match(/(?:^|[^\p{L}])(seconds?|secs?|minutes?|mins?|da[ƙk]i[ƙk]a|sakan(?:ni)?|mint(?:i|una))\s*(?:na\s*)?(\d+(?:\.\d+)?)/u)
+ if(!m&&!h)return null
+ if(h&&(!m||h.index<m.index))return Number(h[2])*(h[1][0]==='m'?60:1)
+ return Number(m[1])*(m[2][0]==='m'?60:1)
+}
+function detectDuration(force=false){
+ const n=parseSeconds(promptText)
+ if(n!==null&&(!manualSeconds||force)){
+  duration=n;manualSeconds=false;$('seconds').value=n
+ }
+ durationLabel();deferSave()
+}
+function durationLabel(){
+ const n=parseSeconds(promptText),v=+$('seconds').value
+ $('durationNote').textContent=v<1||v>180?'Choose 1–180 seconds.':(manualSeconds?'Manual duration':n!==null?'From your prompt':'Target duration')+' · '+v+'s'
+ $('useTime').hidden=n===null||n===v
+}
+function durationChange(el){manualSeconds=true;duration=+el.value;durationLabel();deferSave()}
+function professionalBrief(d){
+ const [rw,rh]=P.ratio.split(':').map(Number),w=Math.round(1280*rw/Math.max(rw,rh)),h=Math.round(1280*rh/Math.max(rw,rh))
+ return ' Output canvas '+w+'x'+h+' pixels. Use a single visual identity across scenes. Compose distinct foreground, midground and a restrained background with deliberate contrast. Show the subject in motion, not a sequence of generic text slides. Keep a clear hierarchy, use a maximum of two short lines, 8% safe margins and no overlapping elements. Use responsive font sizing for this aspect ratio. Keep motion smooth with eased entrances, readable holds with subtle secondary movement and coherent exits. Avoid rapid flashing. Animate to p=1, with no hardcoded cutoff in seconds. Use a beginning, development and finish. '+(scope==='Full project'?'Aim for '+Math.min(8,Math.max(1,Math.round(d/5)))+' distinct scenes unless requested otherwise. ':'')+'The duration field is authoritative, even if the prompt differs. Exactly '+d+' seconds. Keep each scene compact to fit the model response.'
+}
+function improveDraft(scenes,errors){
+ let repaired=0
  for(let [i,s] of scenes.entries()){
+  if(!errors.some(x=>x.startsWith('Scene '+(i+1)+':')))continue
+  repaired++
+  Object.assign(s,{js:'',html:'',css:'',effect:['Waves','Orbit','Sunrise','Halo'][i%4],move:['Rise','Zoom','Slide'][i%3],size:95,y:50})
+ }
+ return repaired
+}
+function frameStats(c){
+ const pixels=c.getContext('2d').getImageData(0,0,c.width,c.height).data
+ let lo=255,hi=0,values=[]
+ for(let i=0;i<pixels.length;i+=28){
+  const lum=(pixels[i]*.2126+pixels[i+1]*.7152+pixels[i+2]*.0722)
+  lo=Math.min(lo,lum);hi=Math.max(hi,lum);values.push(lum)
+ }
+ return {range:hi-lo,values}
+}
+async function sampleFrames(scenes,review){
+ const frames=[],errors=[],notes=[],c=document.createElement('canvas');dimensions(c,384)
+ for(let [i,s] of scenes.entries()){
+  const label='Scene '+(i+1)+': '
   try{
    if(!s.js?.trim()||!s.html.trim()||!s.css.trim())throw Error('Missing HTML, CSS or JS')
-   for(let p of review?[.15,.55,.9]:[.5]){
+   let samples=[]
+   for(let p of [.15,.55,.9]){
     controller.signal.throwIfAborted()
     await codeFrame(c,s,s.duration*p)
+    samples.push(frameStats(c))
     if(review)frames.push({inlineData:{mimeType:'image/jpeg',data:c.toDataURL('image/jpeg',.8).split(',')[1]}})
    }
-  }catch(e){controller.signal.throwIfAborted();errors.push('Scene '+(i+1)+': '+e.message)}
+   let first=samples[0].values
+   if(samples.every(x=>x.range<3))errors.push(label+'Blank or flat frames. Draw the subject and title.')
+   else{
+    if(samples.every(x=>x.range<85))notes.push(label+'Low contrast. Improve text separation.')
+    if(samples.slice(1).every(x=>x.values.every((v,j)=>Math.abs(v-first[j])<1)))notes.push(label+'Three identical frames. Animate using normalized progress p.')
+   }
+  }catch(e){controller.signal.throwIfAborted();errors.push(label+e.message)}
  }
- return {frames,errors}
+ return {frames,errors,notes}
 }
-
 function draw(c,s,time){
 let g=c.getContext('2d'),w=c.width,h=c.height,u=Math.min(w/1.77,h),p=(time+s.offset)/(s.span||s.duration),a=1-Math.pow(1-clamp(p*4,0,1),4),col=s.color,ph=p*3.6
 g.save();g.fillStyle='#080711';g.fillRect(0,0,w,h)
@@ -277,7 +329,7 @@ function sync(){
  }
 }
 function stop(){playing=false;cancelAnimationFrame(frame);silence();$('play').innerHTML=I('play')}
-function toggle(){if(!cur())return;if(playing){stop();seek(t);return}if(t>=total())t=0;if(ctx)ctx.resume();origin=performance.now()-1000*t;playing=true;sync();$('play').innerHTML=I('pause');tick()}
+function toggle(){if(drag||!cur())return;if(playing){stop();seek(t);return}if(t>=total())t=0;if(ctx)ctx.resume();origin=performance.now()-1000*t;playing=true;sync();$('play').innerHTML=I('pause');tick()}
 function tick(){t=Math.min(total(),(performance.now()-origin)/1000);paint();if(t>=total()){stop();if(!recording)seek(t);if(recording&&rec.state!=='inactive')rec.stop();return}frame=requestAnimationFrame(tick)}
 const timeCode=x=>[Math.floor(x/60),Math.floor(x%60)].map(n=>String(n).padStart(2,'0')).join(':')
 function paint(){let i=locate(t);if(cur())preview(P.scenes[i],t-start(i));$('clock').textContent=timeCode(t)+'.'+Math.floor(t*10)%10;$('head').style.left=t/(total()||1)*100+'%';if(playing){let r=$('head').getBoundingClientRect(),box=$('scroll');if(r.right>box.clientWidth-5||r.left<0)box.scrollLeft=$('head').offsetLeft-30}}
@@ -322,9 +374,9 @@ function save(){
  for(const [k,v] of Object.entries(tracks)){
   const {buffer,raw,...info}=v;media[k]=info;assets[v.id]=raw
  }
- shelf[current]={P,t:recording?0:t,promptText,duration,draftVoice,withVoice,auto,media}
+ shelf[current]={P,t:recording?0:t,promptText,duration,manualSeconds,reviewKind,draftVoice,withVoice,auto,media}
  const ids=new Set(Object.values(shelf).flatMap(doc=>Object.values(doc.media).map(m=>m.id)))
- const connections=remember&&gate.salt?{active,vid,vk,voiceModel,profiles:providers.map(({key,model,base})=>({key,model,base}))}:null
+ const connections=remember&&gate.salt&&(!expires||expires>Date.now())?{active,vid,vk,voiceModel,expires,ttl,ttlUnit,profiles:providers.map(({key,model,base,models})=>({key,model,base,models:models.slice(0,500)}))}:null
  const json=JSON.stringify({shelf,current,skills,plugins,skill,connections})
  unsaved=true;saveIndicator('Saving…')
  write=write.then(async()=>{
@@ -354,7 +406,7 @@ async function restore(id){
   let buffer=await audioCtx().decodeAudioData(raw.slice(0))
   loaded[k]={...v,raw,buffer}
  }
- current=id;P=doc.P;t=doc.t;sel=locate(t);tracks=loaded;promptText=doc.promptText;duration=doc.duration;draftVoice=doc.draftVoice;withVoice=doc.withVoice;auto=doc.auto
+ current=id;P=doc.P;t=doc.t;sel=locate(t);tracks=loaded;promptText=doc.promptText;duration=doc.duration;manualSeconds=!!doc.manualSeconds;reviewKind=doc.reviewKind||"visual";draftVoice=doc.draftVoice;withVoice=doc.withVoice;auto=doc.auto
 }
 function gateScreen(){
  document.body.classList.add('locked')
@@ -390,8 +442,8 @@ async function startEditor(){
  ;({shelf,skills,plugins,skill}=obj)
  stored=new Set(Object.values(shelf).flatMap(x=>Object.values(x.media).map(m=>m.id)))
  await restore(obj.current)
- if(obj.connections&&gate.salt){
- remember=true;let c=obj.connections;active=c.active;vid=c.vid;vk=c.vk;voiceModel=c.voiceModel
+ if(obj.connections&&gate.salt&&(!obj.connections.expires||obj.connections.expires>Date.now())){
+ remember=true;let c=obj.connections;active=c.active;vid=c.vid;vk=c.vk;voiceModel=c.voiceModel;expires=c.expires||0;ttl=c.ttl||0;ttlUnit=c.ttlUnit||60;armExpiry()
  c.profiles.forEach((v,i)=>{let p=providers[i];if(p.custom||p.base===v.base)Object.assign(p,v,{status:v.key?'Saved • Find models':'No key'})})
  }
  }else{
@@ -423,7 +475,7 @@ async function setPass(remove){
  if(gate.salt)try{await decrypt(gate.wrapped,await derive(old,gate.salt),'master')}catch{return fail('Incorrect current password.')}
  const raw=await crypto.subtle.exportKey('raw',master),salt=random(16)
  const next=remove?{raw}:{salt,wrapped:await encrypt(raw,await derive(pass,salt),'master')}
- if(remove)remember=false
+ if(remove){remember=false;expires=ttl=0;clearTimeout(expiryTask)}
  if(!await flushSave())return fail('Save failed. Password unchanged.')
  await commit([['gate',next]]);gate=next;projects();msg(remove?'Password removed':'Browser password saved')
  }catch{fail('Could not change the password. Reload and try again.')}
@@ -451,10 +503,10 @@ async function openSaved(id){
  stop();if(!await flushSave())return
  try{await restore(id);resetView()}catch{alert('Could not restore the saved project and audio.')}
 }
-function resetView(){undo=[];redo=[];scope='Full project';mode=0;$('zoom').value=1;dlg.close();closePanel();refresh()}
+function resetView(){baseSpan=0;undo=[];redo=[];scope='Full project';mode=0;$('zoom').value=1;dlg.close();closePanel();refresh()}
 async function replaceProject(p){
  stop();if(!await flushSave())return
- current=uid();P=p;sel=0;t=0;tracks={};duration=16;promptText='';draftVoice=null;withVoice=false;resetView()
+ current=uid();P=p;sel=0;t=0;tracks={};duration=16;manualSeconds=false;promptText='';draftVoice=null;withVoice=false;resetView()
 }
 window.addEventListener('beforeunload',e=>{if(unsaved){e.preventDefault();e.returnValue=''}})
 document.addEventListener('visibilitychange',()=>{
@@ -501,10 +553,66 @@ function emptyState(){
  if(blank){t=sel=0;scope='Full project';if(mode===2)mode=1}
 }
 function refresh(){emptyState();revision++;latest=null;
-stop();t=clamp(t,0,total());sel=clamp(sel,0,P.scenes.length-1);$('name').innerHTML=esc(P.name)+I('down');$('ratio').innerHTML=P.ratio+I('down');$('length').textContent='/ '+timeCode(total());dimensions(film,1280);film.style.setProperty('--r',film.width/film.height)
-$('clips').replaceChildren();P.scenes.forEach((s,i)=>{let c=document.createElement('canvas');dimensions(c,180);if(!s.js)draw(c,s,s.duration*.5);let e=document.createElement('button');e.className='clip';e.style.width=s.duration/total()*100+'%';e.style.backgroundImage='url('+c.toDataURL()+')';e.innerHTML='<span>'+esc(s.title||'Scene '+(i+1))+'</span>';e.title='Select • double click to edit';e.ondblclick=()=>tab(2);$('clips').append(e);if(s.js){let ver=revision;codeFrame(c,s,s.duration*.5,()=>e.isConnected).then(()=>{if(e.isConnected)e.style.backgroundImage='url('+c.toDataURL()+')'}).catch(()=>e.title='Rendering error')}})
+stop();t=clamp(t,0,total());sel=clamp(sel,0,P.scenes.length-1);$('name').innerHTML=esc(P.name)+I('down');$('ratio').innerHTML=P.ratio+I('down');$('length').textContent='/ '+timeCode(total())+'.'+Math.floor((total()+1e-6)*10)%10;dimensions(film,1280);film.style.setProperty('--r',film.width/film.height)
+$('clips').replaceChildren();P.scenes.forEach((s,i)=>{let c=document.createElement('canvas');dimensions(c,180);if(!s.js)draw(c,s,s.duration*.5);let e=document.createElement('button');e.className='clip';e.style.width=s.duration/total()*100+'%';e.style.backgroundImage='url('+c.toDataURL()+')';e.innerHTML='<span>'+esc(s.title||'Scene '+(i+1))+'</span>';attachHandles(e,i);e.title='Select • double click to edit';e.ondblclick=()=>tab(2);$('clips').append(e);if(s.js){let ver=revision;codeFrame(c,s,s.duration*.5,()=>e.isConnected).then(()=>{if(e.isConnected)e.style.backgroundImage='url('+c.toDataURL()+')'}).catch(()=>e.title='Rendering error')}})
 $('undo').disabled=!undo.length;$('redo').disabled=!redo.length;zoomTo();highlight();paint();render();lanes();sync();save()}
-function zoomTo(){if(!cur()){$('ticks').innerHTML='<span>0s</span>';$('timeline').style.width='';return}let z=+$('zoom').value;$('timeline').style.width='calc('+z*100+'% - 36px)';let n=Math.max(2,Math.floor($('timeline').clientWidth/85));$('ticks').innerHTML=Array.from({length:n+1},(_,i)=>'<span>'+ +(total()*i/n).toFixed(1)+'s</span>').join('<i></i><i></i><i></i>')}
+let baseSpan=0,drag=null
+function zoomTo(){
+ const tl=$('timeline'),box=$('scroll'),z=+$('zoom').value,d=total()
+ if(!cur()){baseSpan=0;$('ticks').innerHTML='<span>0s</span>';tl.style.width='';return}
+ if(!baseSpan)baseSpan=d
+ const px=Math.max(18,(box.clientWidth-36)/baseSpan)*z
+ tl.style.width=(d*px)+'px'
+ const gap=[.1,.2,.5,1,2,5,10,15,30,60].find(n=>n*px>=55)||60
+ let ticks=''
+ for(let i=0;i*gap<d-1e-6&&i<5000;i++){
+ const x=i*gap
+ if((d-x)*px>42)ticks+='<span style="left:'+x*px+'px">'+roundTime(x)+'s</span>'
+ }
+ $('ticks').innerHTML=ticks+'<span class=endTime>'+roundTime(d)+'s</span>'
+ $('clips').style.setProperty('--unit',px+'px')
+}
+function attachHandles(e,i){
+ const s=P.scenes[i]
+ e.dataset.seconds=roundTime(s.duration)+'s'
+ for(const side of ['left','right']){
+ const h=document.createElement('i');h.className='handle '+side;h.title='Drag to trim '+side;h.dataset.side=side
+ e.append(h)
+ h.onpointerdown=ev=>{
+ if(drag||ev.button!==0)return
+ ev.preventDefault();ev.stopPropagation();stop();sel=i;highlight()
+ const box=$('scroll')
+ drag={i,h,side,pointer:ev.pointerId,x:ev.clientX,scroll:box.scrollLeft,px:$('timeline').getBoundingClientRect().width/total(),d:s.duration,left:start(i),off:s.offset,span:s.span||s.duration,original:t,delta:0}
+ h.setPointerCapture(ev.pointerId);e.classList.add('dragging')
+ }
+ h.onpointermove=ev=>{
+ if(!drag||drag.h!==h||ev.pointerId!==drag.pointer)return
+ let a=drag,dx=(ev.clientX-a.x+$('scroll').scrollLeft-a.scroll)/a.px
+ let shift=roundTime(side==='left'?dx:-dx)
+ shift=clamp(shift,side==='left'?-a.off:-(a.span-a.off-a.d),a.d-.25)
+ a.delta=shift
+ const next=a.d-shift,w=next*a.px
+ e.style.width=w+'px';e.style.marginLeft=(side==='left'?shift*a.px:0)+'px'
+ e.dataset.seconds=roundTime(next)+'s'
+ $('dragLabel').hidden=false;$('dragLabel').textContent=roundTime(next)+'s · '+roundTime(total()-shift)+'s total'
+ let time=side==='left'?shift:next
+ let v={...s,offset:a.off+(side==='left'?shift:0),span:a.span,duration:next}
+ $('head').style.left=(a.left+time)*a.px+'px'
+ if(v.js){a.view=v;codeFrame(film,v,side==='left'?0:next,()=>drag===a&&a.view===v).catch(()=>{})}
+ else draw(film,v,side==='left'?0:next)
+ }
+ const finish=(ev,cancel)=>{
+ if(!drag||drag.h!==h||ev.pointerId!==drag.pointer)return
+ const a=drag;drag=null;$('dragLabel').hidden=true
+ if(cancel||Math.abs(a.delta)<.001){t=a.original;refresh();return}
+ mark()
+ s.span=a.span;s.duration=a.d-a.delta;s.offset=a.off+(side==='left'?a.delta:0)
+ t=a.left+(side==='left'?0:Math.max(0,s.duration-.001))
+ refresh();msg('Scene '+(i+1)+' · '+roundTime(s.duration)+'s')
+ }
+ h.onpointerup=ev=>finish(ev,false);h.onpointercancel=h.onlostpointercapture=ev=>finish(ev,true)
+ }
+}
 function scaleBy(v){$('zoom').value=+$('zoom').value+v;zoomTo()}
 window.onresize=zoomTo
 for(let id of ['ticks','clips']){let el=$(id);if(id==='clips')el.ondblclick=()=>tab(2);el.style.touchAction=id==='ticks'?'none':'pan-x';let scrub=e=>{let r=el.getBoundingClientRect();seek((e.clientX-r.left)/r.width*total())};el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);scrub(e)};el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))scrub(e)}}
@@ -525,30 +633,32 @@ function closePanel(){if(panel.classList.contains('open')&&mode===2)paint();pane
 document.addEventListener('pointerdown',e=>{if(!panel.contains(e.target)&&!dlg.open&&!e.target.closest('footer'))closePanel()})
 function render(){if(mode===2&&!cur())mode=1;document.querySelectorAll('nav button,footer button').forEach((e,i)=>e.classList.toggle('on',i%6===mode))
 let s=cur(),body=''
-if(mode===0)body=`${quickSwitch()}<label>Motion prompt <small style="color:#bfa8ff;float:right">HTML · CSS · JS</small></label><div class=box><textarea id=brief placeholder="Describe your video, style and message…" oninput="promptText=this.value;deferSave()" onchange="save()">${esc(promptText)}</textarea><div class=row><button onclick="example()">${I('studio')} Try an example</button></div></div>
-<div class=row><label>Generate<select onchange="scope=this.value">${opts(cur()?['Full project','Selected scene']:['Full project'],scope)}</select></label><label>Length (sec)<input type=number style="margin-top:7px" min=1 max=180 value="${duration}" oninput="duration=clamp(+this.value,1,180);deferSave()"></label></div>
+if(mode===0)body=`${quickSwitch()}<label>Motion prompt <small style="color:#bfa8ff;float:right">HTML · CSS · JS</small></label><div class=box><textarea id=brief placeholder="Describe your video, style and message…" oninput="promptText=this.value;detectDuration()" onchange="save()">${esc(promptText)}</textarea><div class=row><button onclick="example()">${I('studio')} Try an example</button></div></div>
+<div class=row><label>Generate<select onchange="scope=this.value;if(scope==='Selected scene'){manualSeconds=true;duration=cur().duration;$('seconds').value=duration;durationLabel()}else detectDuration(true)">${opts(cur()?['Full project','Selected scene']:['Full project'],scope)}</select></label><label for=seconds>Seconds<input type=number id=seconds inputmode=decimal step=.1 style="margin-top:7px" min=1 max=180 value="${duration}" oninput="durationChange(this)"></label></div>
+<div class=timeRow><small id=durationNote></small><button class=chip hidden id=useTime onclick="detectDuration(true)">Use prompt time</button></div>
 <label>Active skill <small style="float:right">${plugins.filter(p=>p.enabled).length} plugins on</small></label><select onchange="skill=this.value">${opts(Object.keys(skills),skill)}</select>
-<label class=row><input type=checkbox ${auto?'checked':''} onchange="auto=this.checked;save()">Auto-review preview</label>
+<label class=row><input type=checkbox ${auto?'checked':''} onchange="auto=this.checked;$('reviewType').hidden=!auto;save()">Auto-review preview</label>
+<select id=reviewType aria-label="Review type" ${auto?'':'hidden'} onchange="reviewKind=this.value;save()"><option value="visual">Visual review · send frames</option><option value="code" ${reviewKind==='code'?'selected':''}>Code review · text-only model</option></select>
 <label class=row><input type=checkbox ${withVoice?'checked':''} onchange="withVoice=this.checked;save()">Generate voice-over</label>
 <button class="full primary" onclick="generate()">${I('studio')} Generate motion</button>
-<button class="full muted" style="margin-top:4px" onclick="settings()">${I('settings')}${profile().key?'API settings':'Connect API keys'}</button><small>Review sends preview frames to your selected provider. Turn it off for text-only models. Provider charges may apply.</small>`
+<button class="full muted" style="margin-top:4px" onclick="settings()">${I('settings')}${profile().key?'API settings':'Connect API keys'}</button><small>Review adds one AI request. Visual review includes preview images. Code review sends text only. Provider charges may apply.</small>`
 if(mode===1)body=P.scenes.map((v,i)=>`<button class="scene secondary ${i===sel?'on':''}" onclick="selectScene(${i})">${i+1}. ${esc(v.title)} <small class=push>${+v.duration.toFixed(2)}s</small></button>`).join('')+'<button class="full primary" onclick="add()">+ Add scene</button>'
 if(mode===2)body=`<button class="secondary" onclick="codeEditor()" style="margin-bottom:12px">&lt;/&gt; ${s.js?"Edit scene code":"Write custom code"}</button><div class=row><button class=secondary onclick="move(-1)">← Earlier</button><button class=secondary onclick="move(1)">Later →</button></div><form id=editForm>${['tag','title','sub','script'].map((k,i)=>'<label>'+['Eyebrow','Title','Subtitle','Narration'][i]+'</label><input name="'+k+'" value="'+esc(s[k])+'">').join('')}
 <div class=row><label>Background<select name=effect>${opts(effects,s.effect)}</select></label><label>Animation<select name=move>${opts(moves,s.move)}</select></label></div><div class=row><label>Color<input name=color type=color value="${s.color}"></label><label>Duration (s)<input type=number name=duration min=.25 max=180 step=any value="${+s.duration.toFixed(4)}"></label></div>
 <label class=row>Size<input name=size type=range min=40 max=150 value="${s.size}"></label><label class=row>Height<input name=y type=range min=20 max=80 value="${s.y}"></label><label class=row><input type=checkbox name=italic ${s.italic?'checked':''}>Italic last word</label>
-<button class="full primary">Apply changes</button></form><button class="secondary full" onclick="scope='Selected scene';duration=cur().duration;tab(0)">Edit with AI</button>`
+<button class="full primary">Apply changes</button></form><button class="secondary full" onclick="scope='Selected scene';manualSeconds=true;duration=cur().duration;tab(0)">Edit with AI</button>`
 if(mode===3||mode===4)body=audioPanel(mode===3?'music':'voice')
 if(mode===5)body=`<select onchange="skill=this.value;render()">${opts(Object.keys(skills),skill)}</select><label>Skill name</label><input id=skname value="${esc(skill)}"><label>Instructions</label><textarea rows=8 id=sktext>${esc(skills[skill])}</textarea><button class="primary full" onclick="saveSkill()">Save & activate</button><label>Import instructions (.md or .txt)</label><input type=file accept=".txt,.md" onchange="loadSkill(this.files[0])"><p>Use a new name to create a skill. Instructions are sent to the selected provider with each prompt.</p>${pluginPanel()}`
 panel.innerHTML='<button class="close mobile" onclick="closePanel()">'+I('close')+'</button><h2>'+tabs[mode]+(mode===2?' scene '+(sel+1):'')+'</h2>'+body
-if(mode===2){let f=$('editForm');if(s.js)for(let k of ['effect','move','size','y','italic'])f.elements[k].closest('label').hidden=true;const read=()=>{let obj=Object.fromEntries(new FormData(f));return clean({...s,...obj,italic:f.italic.checked,...(+obj.duration!==+s.duration.toFixed(4)?{offset:0,span:0}:{})})};f.oninput=()=>{stop();let v=read();if(v.js)codeFrame(film,v,v.duration*.55).catch(e=>msg(e.message));else draw(film,v,v.duration*.55)};f.onsubmit=e=>{e.preventDefault();mark();P.scenes[sel]=read();t=start(sel)+cur().duration*.5;refresh();closePanel();msg('Scene updated')}}}
+if(mode===0)durationLabel();if(mode===2){let f=$('editForm');if(s.js)for(let k of ['effect','move','size','y','italic'])f.elements[k].closest('label').hidden=true;const read=()=>{let obj=Object.fromEntries(new FormData(f));return clean({...s,...obj,italic:f.italic.checked,...(+obj.duration!==+s.duration.toFixed(4)?{offset:0,span:0}:{})})};f.oninput=()=>{stop();let v=read();if(v.js)codeFrame(film,v,v.duration*.55).catch(e=>msg(e.message));else draw(film,v,v.duration*.55)};f.onsubmit=e=>{e.preventDefault();mark();P.scenes[sel]=read();t=start(sel)+cur().duration*.5;refresh();closePanel();msg('Scene updated')}}}
 function selectScene(i){seek(start(i)+P.scenes[i].duration*.5);tab(2)}
-function example(){promptText='Launch a new AI course by Learn With Muhammad in Hausa. Use luminous violet waves, short bold text and a clear invitation to join.';$('brief').value=promptText}
+function example(){manualSeconds=false;promptText='Launch a new AI course by Learn With Muhammad in Hausa. Use luminous violet waves, short bold text and a clear invitation to join.';$('brief').value=promptText;detectDuration()}
 let plugins=[],pendingPlugin
 function pluginPanel(){
  return `<h2 style="margin-top:24px">Plugins</h2><button class="secondary" onclick="$('plug').click()">${I('install')} Import plugin ZIP</button>
  <input hidden type=file id=plug accept=".zip,.json" onchange="importPlugin(this.files[0]);this.value=''">
  <p>Import plugin.json, SKILL.md and text resources. Enabled files are sent with prompts. No scripts, external actions or MCP servers run.</p>
- ${plugins.map((p,i)=>`<div class=box style="margin-bottom:8px"><label class=row style="margin:4px;overflow-wrap:anywhere"><input type=checkbox ${p.enabled?'checked':''} onchange="plugins[${i}].enabled=this.checked;save()">${esc(p.name)}</label><div class=row><button onclick="inspectPlugin(${i})">${p.files.length} files</button><button class=push onclick="removePlugin(${i})">Remove</button></div></div>`).join('')}
+ ${plugins.map((p,i)=>`<div class="box installed" style="margin-bottom:8px"><label class=row style="margin:4px;overflow-wrap:anywhere"><input type=checkbox ${p.enabled?'checked':''} onchange="plugins[${i}].enabled=this.checked;save()">${esc(p.name)}</label><div class=row><button onclick="inspectPlugin(${i})">${p.files.length} files</button><button class=push onclick="removePlugin(${i})">Remove</button></div></div>`).join('')}
  <button class="secondary" onclick="examplePlugin()">Download sample ZIP</button>`
 }
 function examplePlugin(){
@@ -558,18 +668,41 @@ function examplePlugin(){
 }
 function removePlugin(i){if(confirm('Remove '+plugins[i].name+' from this browser?')){plugins.splice(i,1);save();render()}}
 function inspectPlugin(i=-1){
- let p=i<0?pendingPlugin:plugins[i]
- modal(i<0?'Review plugin':'Plugin files',`<b style="overflow-wrap:anywhere">${esc(p.name)}</b><p>${p.files.length} text files · ${p.skipped} skipped. Only selected text is saved and sent to the provider. Check for private data before enabling.</p>
- ${p.files.map((f,j)=>`<details style="margin:12px 0;overflow-wrap:anywhere"><summary>${i<0?`<input class=include type=checkbox checked value="${j}">`:''} ${esc(f.path)}</summary><pre style="white-space:pre-wrap;max-height:175px;overflow:auto;font-size:12px">${esc(f.text)}</pre></details>`).join('')}
- ${i<0?'<p id=plugStatus>Up to 32,000 characters per plugin.</p><button class="full primary" onclick="installPlugin()">Install & enable</button>':''}`)
+ const reviewing=i<0,p=reviewing?pendingPlugin:plugins[i]
+ let budget=32000
+ modal(reviewing?'Review plugin':'Plugin files',`<b style="overflow-wrap:anywhere">${esc(p.name)}</b><p>${p.files.length} text files · ${p.skipped} skipped. Only checked text is sent to AI. Review it for private data.</p>
+ <div id=pluginFiles>${p.files.map((f,j)=>{
+ const on=f.text.length<=budget&&(!f.partial||p.files.every(x=>x.partial))
+ if(on)budget-=f.text.length
+ return `<div class=fileLine>${reviewing?`<input type=checkbox class=include aria-label="Include file ${j+1}" value="${j}" ${on?'checked':''} onchange="checkPlugin()">`:''}<details><summary>${esc(f.path)} <small>· ${f.text.length.toLocaleString()} chars</small></summary><pre style="white-space:pre-wrap;max-height:140px;overflow:auto;font-size:12px">${esc(f.text)}</pre></details></div>`
+ }).join('')}</div>
+ ${reviewing?`<small>Review selected files. Long files are split into selectable parts.</small><div id=plugActions><div id=plugStatus role=status></div><button type=button id=installPlug class="primary full">${plugins.some(x=>x.name===p.name)?'Replace & enable':'Install & enable'}</button></div>`:''}`)
+ dlg.scrollTop=0
+ if(reviewing){$('installPlug').onclick=installPlugin;checkPlugin()}
 }
-function installPlugin(){
+function checkPlugin(){
  const files=[...dlg.querySelectorAll('.include:checked')].map(e=>pendingPlugin.files[+e.value])
- if(!files.length||files.reduce((a,f)=>a+f.text.length,0)>32000){$('plugStatus').textContent='Select 1–32,000 characters. Uncheck large files.';return}
- const p={...pendingPlugin,files,enabled:true,skipped:pendingPlugin.skipped+pendingPlugin.files.length-files.length}
- const index=plugins.findIndex(x=>x.name===p.name)
- if(index!==-1&&!confirm('Replace the previous plugin with this name?'))return
- plugins[index<0?plugins.length:index]=p;pendingPlugin=null;dlg.close();save();render();msg('Plugin enabled')
+ const size=files.reduce((n,f)=>n+f.text.length,0),bad=!size||size>32000
+ $('plugStatus').textContent=files.length+' selected · '+size.toLocaleString()+' / 32,000 characters'+(!size?' — Select a smaller file.':bad?' — Uncheck files to fit.':'')
+ $('plugStatus').style.color=bad?'#ffb79e':'#97ebce';$('installPlug').disabled=bad
+ return bad?null:files
+}
+async function installPlugin(){
+ const files=checkPlugin(),btn=$('installPlug')
+ if(!files||btn.disabled)return
+ let p={...pendingPlugin,files,enabled:true,skipped:pendingPlugin.skipped+pendingPlugin.files.length-files.length}
+ const prev=plugins,index=plugins.findIndex(x=>x.name===p.name)
+ btn.disabled=true;btn.textContent='Installing…'
+ try{
+ plugins=plugins.slice();plugins[index<0?plugins.length:index]=p
+ if(!await flushSave())throw Error()
+ if(!btn.isConnected)return
+ pendingPlugin=null;dlg.close();render();msg(p.name+' installed and enabled')
+ panel.querySelectorAll('.installed')[index<0?plugins.length-1:index]?.scrollIntoView({block:'center'})
+ }catch{
+ plugins=prev;btn.disabled=false;btn.textContent='Try again'
+ if($('plugStatus'))$('plugStatus').textContent=conflict?'A newer save exists. Reload and import again.':'Install failed. Check that browser storage is available.'
+ }
 }
 async function importPlugin(file){
  if(!file)return
@@ -589,7 +722,19 @@ async function importPlugin(file){
  if(!manifest&&!files.some(f=>/(^|\/)SKILL\.md$/i.test(f.path)))throw Error('Include plugin.json, ai-plugin.json, manifest.json or SKILL.md.')
  let m=manifest?JSON.parse(manifest.text):{}
  const name=str(m.name||m.name_for_human||m.displayName||file.name.replace(/\.[^.]+$/,''),80)
- pendingPlugin={name,files,skipped:count-files.length};inspectPlugin()
+ files.sort((a,b)=>Number(b===manifest)-Number(a===manifest)||Number(/SKILL[.]md$/i.test(b.path))-Number(/SKILL[.]md$/i.test(a.path)))
+ const parts=files.flatMap(f=>{
+ if(f.text.length<=32000)return [f]
+ const chunks=[]
+ for(let i=0;i<f.text.length;){
+ let end=Math.min(i+16000,f.text.length)
+ if(end<f.text.length&&/[\uD800-\uDBFF]/.test(f.text[end-1]))end--
+ chunks.push({path:f.path+' (part '+(chunks.length+1)+')',text:f.text.slice(i,end),partial:true})
+ i=end
+ }
+ return chunks
+ })
+ pendingPlugin={name,files:parts,skipped:count-files.length};inspectPlugin()
  }catch(e){msg(e instanceof SyntaxError?'Invalid plugin JSON':e.message||'Could not read ZIP')}
 }
 function pluginContext(){return plugins.filter(p=>p.enabled).map(p=>'\nPlugin '+p.name+'\n'+p.files.map(f=>f.path+'\n'+f.text).join('\n')).join('\n')}
@@ -630,7 +775,7 @@ function voiceChanged(){
  cancelVoiceList();$('vlist').innerHTML='';$('vstatus').textContent=''
  if($('ek').value.trim())voiceTimer=setTimeout(listVoice,800)
 }
-async function listVoice(){
+async function listVoice(){if(expired())return;
  cancelVoiceList();const k=$('ek').value.trim()
  if(!k){$('vstatus').textContent='Enter your voice API key';return}
  const task=voiceTask=new AbortController(),timer=setTimeout(()=>task.abort(),12000)
@@ -648,20 +793,22 @@ async function listVoice(){
  finally{clearTimeout(timer)}
 }
 
-function settings(){
+function settings(){expired();
  drafts=structuredClone(providers);slot=active
  modal('AI connections',`<label>Motion provider</label><select id=provider onchange="changeSlot(+this.value)"></select>
  <div id=providerForm></div>
  <details style="margin-top:14px" ${mode===4||withVoice?'open':''}><summary style="cursor:pointer">Voice-over · ElevenLabs</summary><label>API key</label><input autocomplete=off type=password id=ek oninput="voiceChanged()"><button class=chip onclick="listVoice()">Find voice models</button><small id=vstatus></small><div id=vlist></div><label>Voice model ID</label><input id=vm><label>Voice ID</label><input id=ev></details>
  <p>Keys stay in this tab unless you enable encrypted saving. Use a trusted device and restricted API keys. An app subscription may not include API access.</p>
- ${gate.salt?'<label class=row><input id=remember type=checkbox '+(remember?'checked':'')+'>Remember API keys with my password</label>':'<small>Set a browser password in My projects to remember keys.</small>'}
- <button class="primary full" onclick="saveKeys()">Save & use provider</button>
+ ${storageFields()}
+ <button id=saveProvider class="primary full" onclick="saveKeys()">Save & use provider</button>
  <button class="secondary full" onclick="clearKeys()">Clear all keys</button>`)
+ $('retention').value=remember?(expires?'timed':'always'):'tab';$('unitTTL').value=ttlUnit;retentionChanged()
+ if(remember)$('expiryHint').textContent=keyStatus()+(expires?' · Saving restarts this timer.':'')
  $('vm').value=voiceModel;$('ek').value=vk;$('ev').value=vid;changeSlot(slot)
 }
 function abortLookup(){clearTimeout(lookupTimer);lookup?.abort();lookup=null}
 dlg.onclose=()=>{if(!dlg.open){cancelVoiceList();abortLookup();drafts=[];dlg.replaceChildren()}}
-function clearKeys(){abortLookup();for(let p of providers)Object.assign(p,{key:'',model:'',models:[],status:''});vk='';remember=false;drafts=[];save();dlg.close();render()}
+async function clearKeys(){clearMemory();if(!await flushSave()){$('saveWarning').textContent='Storage error. Could not clear keys on disk.';return}dlg.close();render();msg('Keys cleared')}
 function changeSlot(i){
  abortLookup();slot=i;let p=drafts[i];$('provider').innerHTML=providerOptions(drafts,i)
  $('providerForm').innerHTML=`${p.custom?`<p>${i===9?'Requires a Cursor-compatible Chat Completions service. A Cloud Agents key alone is insufficient. ':'Use an OpenAI-compatible Chat Completions service. '}Only enter a trusted base URL. Your key and prompts go to this host.</p><label>Base URL including API version</label><input id=base placeholder="https://example.com/v1" oninput="resetEndpoint()">`:'<p>'+esc(new URL(p.base).hostname)+'</p>'}
@@ -693,7 +840,7 @@ function auth(p){
  if(p.api==='claude')return {'x-api-key':p.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}
  return {Authorization:'Bearer '+p.key}
 }
-async function listModels(){
+async function listModels(){if(expired())return;
  abortLookup();const p=drafts[slot]
  if(!p.key||!validBase(p)){p.status='Enter a key and valid HTTPS base URL';showModels();return}
  const task=lookup=new AbortController(),timer=setTimeout(()=>task.abort(),15000)
@@ -719,16 +866,77 @@ async function listModels(){
  }catch(e){if(lookup!==task)return;p.models=[];p.status=/HTTP (401|403)/.test(e.message)?'Key or access rejected':(e.message.startsWith('HTTP')?e.message:'Lookup unavailable')+' • enter ID manually'}
  finally{clearTimeout(timer);if(lookup===task){lookup=null;showModels()}}
 }
-function saveKeys(){
- let p=drafts[slot]
- if(p.key&&!validBase(p)){$('state').textContent='Enter a trusted HTTPS base URL';return}
- if(p.key&&!p.model){$('gm').focus();$('state').textContent='Choose or enter a model';return}
- abortLookup();for(let [i,d] of drafts.entries()){if(d.status.includes('…'))d.status='Click Find models';providers[i]=d}
- active=slot;voiceModel=$('vm').value.trim()||'eleven_v3';vk=$('ek').value.trim();vid=$('ev').value.trim()||vid;remember=!!$('remember')?.checked;save();dlg.close();render()
+let expires=0,expiryTask,ttl=0,ttlUnit=60
+function keyStatus(){
+ return !remember?'This tab only':expires?'Forget on '+new Date(expires).toLocaleString():'Saved until cleared'
+}
+function clearMemory(){
+ clearTimeout(expiryTask);cancelVoiceList();abortLookup()
+ for(const p of providers)Object.assign(p,{key:'',models:[],status:''})
+ vk='';drafts=[];remember=false;expires=ttl=0
+}
+function expired(){
+ if(!expires||Date.now()<expires)return false
+ clearMemory()
+ if($('providerForm')){dlg.replaceChildren();dlg.close()}
+ if(unlocked){save();if(mode===0)render();msg('Saved API keys expired. Reconnect in Settings.')}
+ return true
+}
+function armExpiry(){
+ clearTimeout(expiryTask)
+ if(!expires||expired())return
+ expiryTask=setTimeout(armExpiry,Math.min(2147480000,Math.max(1,expires-Date.now())))
+}
+window.addEventListener('focus',()=>expired())
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)expired()})
+function storageFields(){
+ return `<label for=retention>API key storage · all providers and voice</label>
+ <select id=retention onchange="retentionChanged()">
+ <option value=tab>This tab only</option>
+ <option value=timed>Forget after…</option>
+ <option value=always>Remember until I clear keys</option></select>
+ <div id=period class=row><input aria-label="Remember for" type=number min=1 step=1 id=countTTL value="${ttl||1}"><select aria-label="Time unit" id=unitTTL><option value=1>Minutes</option><option value=60>Hours</option><option value=1440>Days</option></select></div>
+ ${gate.salt?'':`<div id=protect><label>Create a browser password to protect saved keys and projects</label><input id=keyPass autocomplete=new-password type=password placeholder="At least 8 characters"><input id=keyConfirm autocomplete=new-password type=password placeholder="Repeat password"><small>No password recovery. Remember this password to reopen your workspace.</small></div>`}
+ <small id=expiryHint></small><p role=alert id=saveWarning></p>`
+}
+function retentionChanged(){
+ const policy=$('retention').value
+ $('period').hidden=policy!=='timed'
+ if($('protect'))$('protect').hidden=policy==='tab'
+ $('expiryHint').textContent=policy==='timed'?'Saving starts a new timer. Keys expire even if you close the app.':policy==='tab'?'Keys are cleared on reload.':'Unlock with your local password after reload.'
+}
+async function saveKeys(){
+ if(expired())return
+ let p=drafts[slot],btn=$('saveProvider'),warning=$('saveWarning')
+ const warn=s=>{warning.textContent=s;warning.scrollIntoView({block:'nearest'})}
+ p.key=$('gk').value.trim();p.model=$('gm').value.trim()
+ if(p.key&&!validBase(p))return warn('Enter a trusted HTTPS base URL.')
+ const policy=$('retention').value,amount=+$('countTTL').value,unit=+$('unitTTL').value
+ if(policy==='timed'&&(!Number.isSafeInteger(amount)||amount<1||amount*unit>525600))return warn('Enter a whole duration from one minute to 365 days.')
+ if(policy!=='tab'&&!gate.salt&&($('keyPass').value.length<8||$('keyPass').value!==$('keyConfirm').value))return warn('Enter matching passwords with 8 or more characters.')
+ if(conflict)return warn('Another tab saved changes. Reload before saving keys.')
+ const items=structuredClone(drafts),target=slot,voiceKey=$('ek').value.trim(),voiceId=$('ev').value.trim()||vid,vm=$('vm').value.trim()||'eleven_v3'
+ abortLookup();cancelVoiceList()
+ btn.disabled=true;btn.textContent='Saving…'
+ try{
+ if(policy!=='tab'&&!gate.salt){
+ const pass=$('keyPass').value,salt=random(16),raw=await crypto.subtle.exportKey('raw',master)
+ const next={salt,wrapped:await encrypt(raw,await derive(pass,salt),'master')}
+ if(!await flushSave())throw Error()
+ await commit([['gate',next]]);gate=next
+ }
+ if(!dlg.open||!btn.isConnected)return
+ for(const [i,d] of items.entries()){if(d.status.includes('…'))d.status='Click Find models';providers[i]=d}
+ active=target;voiceModel=vm;vk=voiceKey;vid=voiceId;remember=policy!=='tab';ttl=policy==='timed'?amount:0;ttlUnit=unit
+ expires=ttl?Date.now()+ttl*unit*60000:0;armExpiry()
+ if(!await flushSave())throw Error()
+ dlg.close();render();msg(keyStatus()+(p.key&&!p.model?' • Choose a model to generate':''))
+ }catch{warn('Could not save to this browser. Check free space and close other editor tabs.')}
+ finally{btn.disabled=false;btn.textContent='Save & use provider'}
 }
 function busy(s){$('busy').hidden=false;$('statusText').textContent=s}
 function cancelJob(){if(recording){rec.ondataavailable=null;rec.stop();stop()}else controller?.abort()}
-async function post(url,auth,data){let r=await fetch(url,{method:'POST',headers:{...auth,'Content-Type':'application/json'},body:JSON.stringify(data),signal:controller.signal,redirect:'error'});if(!r.ok)throw Error((url.includes('elevenlabs')?'ElevenLabs':profile().name)+' '+r.status+' • Check key, model, permissions and quota.');return r}
+async function post(url,auth,data){if(expired())throw Error('API keys expired');let r=await fetch(url,{method:'POST',headers:{...auth,'Content-Type':'application/json'},body:JSON.stringify(data),signal:controller.signal,redirect:'error'});if(!r.ok)throw Error((url.includes('elevenlabs')?'ElevenLabs':profile().name)+' '+r.status+' • Check key, model, permissions and quota.');return r}
 async function askModel(text,images=[]){
  const p=profile(),model=p.model,headers=auth(p)
  if(!validBase(p)||!p.key||!model)throw Error('Check AI settings')
@@ -754,35 +962,40 @@ return res.scenes.slice(0,12).map(clean)}
 const scriptOf=a=>a.map(s=>s.script||s.title+' '+s.sub).join(' ')
 async function voiceBuffer(text){busy('Generating narration…');let r=await post('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent(vid),{'xi-api-key':vk},{text,model_id:voiceModel});let raw=await r.arrayBuffer(),buffer=await audioCtx().decodeAudioData(raw.slice(0));controller.signal.throwIfAborted();return {raw,id:uid(),buffer,name:'AI narration',vol:1,start:0,trim:0}}
 async function job(fn){stop();controller=new AbortController();try{await fn()}catch(e){msg(e.name==='AbortError'?'Cancelled':e.message==='Failed to fetch'?'Connection blocked. Check your network or provider browser access.':e.message)}finally{$('busy').hidden=true}}
-function speak(){if(!vk)return settings();let txt=$('narrate').value.trim();if(txt)job(async()=>{tracks.voice=await voiceBuffer(txt);save();render();lanes();msg('Voice-over added')})}
+function speak(){if(expired()||!vk)return settings();let txt=$('narrate').value.trim();if(txt)job(async()=>{tracks.voice=await voiceBuffer(txt);save();render();lanes();msg('Voice-over added')})}
 function fit(a,d){
  if(d<a.length*.25)a.splice(Math.max(1,Math.floor(d*4)))
  let sum=a.reduce((n,s)=>n+s.duration,0),used=0
- a.forEach((s,i)=>{s.duration=i===a.length-1?d-used:roundTime(.25+(d-.25*a.length)*s.duration/sum);used+=s.duration;s.offset=s.span=0})
+ a.forEach((s,i)=>{s.duration=i===a.length-1?roundTime(d-used):roundTime(.25+(d-.25*a.length)*s.duration/sum);used+=s.duration;s.offset=s.span=0})
 }
 function generate(){
+if($('seconds'))duration=+$('seconds').value
+if(!Number.isFinite(duration)||duration<1||duration>180){$('seconds')?.focus();return msg('Set duration between 1 and 180 seconds')}
 if(!promptText.trim())return msg('Enter a motion prompt first')
-if(!profile().key||!profile().model||withVoice&&!vk)return settings();save()
+if(expired()||!profile().key||!profile().model||withVoice&&!vk)return settings();save()
 let single=scope==='Selected scene'&&!!cur(),d=duration
-let spec=customSpec+' Canvas ratio '+P.ratio+' longest edge 1280 px. Total '+d+' seconds; 0.25 to 180 per scene. Keep visible motion throughout the entire requested length, using normalized p for timing. '+(single?'Return exactly one scene. Revise this scene '+JSON.stringify(cur()):'Use 1-8 scenes.')+' Skill: '+skills[skill]+pluginContext()+' Request: '+promptText.slice(0,5000)
+let spec=customSpec+' Canvas ratio '+P.ratio+' longest edge 1280 px. Total '+d+' seconds; 0.25 to 180 per scene. Keep visible motion throughout the entire requested length, using normalized p for timing. '+(single?'Return exactly one scene. Revise this scene '+JSON.stringify(cur()):'Use 1-8 scenes.')+' Skill: '+skills[skill]+pluginContext()+' Request: '+promptText.slice(0,5000)+professionalBrief(d)
 job(async()=>{busy('Designing scenes…');let scenes=await askModel(spec);if(single)scenes=scenes.slice(0,1);fit(scenes,d)
 let report='Motion generated'
 busy('Rendering custom code…')
-const {frames,errors}=await sampleFrames(scenes,auto)
+let {frames,errors,notes}=await sampleFrames(scenes,auto&&reviewKind==='visual')
 if(auto){
  busy('Checking frames and correcting code…')
  try{
- const fixed=await askModel(spec+' Inspect these preview frames at 15%, 55%, 90% per working scene. Fix rendering errors, clipping, alignment, contrast, motion and fidelity to prompt. Preserve scene count. Return complete corrected HTML, CSS and JS for all scenes. Errors: '+JSON.stringify(errors)+' Draft: '+JSON.stringify(scenes),frames)
+ const fixed=await askModel(spec+(frames.length?' Inspect these preview frames at 15%, 55%, 90% per working scene.':' Review the source and local render checks without images.')+' Local checks: '+notes.join(' ')+'  Fix rendering errors, clipping, alignment, contrast, motion and fidelity to prompt. Preserve scene count. Return complete corrected HTML, CSS and JS for all scenes. Errors: '+JSON.stringify(errors)+' Draft: '+JSON.stringify(scenes),frames)
  if(fixed.length!==scenes.length)throw Error('Scene count changed')
  fit(fixed,d)
- let checked=await sampleFrames(fixed,true)
+ let checked=await sampleFrames(fixed,false)
  if(checked.errors.length)throw Error(checked.errors[0])
- scenes=fixed;report='Preview checked • corrected code rendered'
- }catch(e){controller.signal.throwIfAborted();if(errors.length)throw Error('Repair failed • '+errors[0]);report='Draft kept • review failed. Check model image support.'}
-}else if(errors.length)throw Error(errors[0])
+ if(checked.notes.length>notes.length&&!errors.length)throw Error('Quality regression');scenes=fixed;errors=[];notes=checked.notes;report='Review complete'
+ }catch(e){controller.signal.throwIfAborted();report='Draft kept • review failed. Try code review.'}
+}
+if(errors.length)report=improveDraft(scenes,errors)+' scene(s) used built-in motion after render errors'
+if(notes.length)report+=' • '+notes[0]
+
 let narration
 if(withVoice)try{narration=await voiceBuffer(scriptOf(single?P.scenes.map((s,i)=>i===sel?scenes[0]:s):scenes));if(narration.buffer.duration>(single?total()-cur().duration+d:d))report+=' • voice longer than video'}catch(e){if(controller.signal.aborted)throw e;report+=' • voice generation failed'}
-controller.signal.throwIfAborted();mark();if(single)P.scenes[sel]=scenes[0];else{P.scenes=scenes;P.name=scenes[0].title;sel=0}if(narration)tracks.voice=narration;t=start(sel);draftVoice=null;refresh();closePanel();msg(report)})}
+controller.signal.throwIfAborted();mark();if(single)P.scenes[sel]=scenes[0];else{baseSpan=0;$('zoom').value=1;P.scenes=scenes;P.name=scenes[0].title;sel=0}if(narration)tracks.voice=narration;t=start(sel);draftVoice=null;refresh();closePanel();msg(report)})}
 function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 async function openFile(f){if(!f)return;try{let obj=JSON.parse(await f.text());if(!Array.isArray(obj.scenes)||obj.scenes.length>500)throw Error();if(obj.scenes.some(s=>s.js)&&!confirm('This project contains JavaScript. Only run projects you trust. Open in the isolated renderer?'))return;replaceProject({name:str(obj.name),ratio:pick(ratios,obj.ratio),scenes:obj.scenes.map(clean)})}catch{alert('Invalid project file')}}
 let types=[]

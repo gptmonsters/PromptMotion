@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5
+
+- Show ZIP selection limits, support long text in parts and confirm plugin installation or replacement.
+- Add optional password-protected key storage with a configurable expiry for motion and voice.
+- Read English and Hausa duration prompts, allow manual overrides and fit generated scenes to 1–180 seconds.
+- Check rendered frames for contrast and motion and offer code review for text models.
+- Trim clips by touch or mouse and preserve timeline scale after cuts.
+
 ## 0.4
 
 - Added a browser project library, blank new projects, persistent audio and an optional local password.

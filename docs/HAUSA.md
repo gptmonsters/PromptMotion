@@ -1,4 +1,4 @@
-# PromptMotion 0.4 • https://promptmotion-nine.vercel.app/
+# PromptMotion 0.5 • https://promptmotion-nine.vercel.app/
 
 A AI Studio, provider da ka zaɓa zai rubuta HTML, CSS da Canvas JavaScript dangane da prompt.
 Zaɓi scene → Edit → Edit scene code → Test & apply don gyara code.
@@ -21,7 +21,10 @@ HTTPS mai static files, ko localhost a wayar kanta.
 
 ## Hanyar amfani
 1. Fara da + Scene ko AI Studio. Zaɓi clip, sannan Edit → Apply changes.
-   Length (sec) na kayyade tsawon bidiyo ko da muryar ta fi gajarta.
+   Saka daƙiƙa 1 zuwa 180 a Seconds ko ka rubuta “daƙiƙa 45” a prompt.
+   Idan ka saka lokaci da hannu, Use prompt time zai dawo da na prompt.
+   Zaɓi scene ka ja gefen hagu ko dama don rage tsawonsa. Trim yana ba ka
+   damar cire tsakiya tare da sauti. Ma’aunin timeline zai tsaya yadda yake.
 2. Trim → From da To → Delete range. Keep only range yana barin yankin da ka zaɓa.
    Cire alamar Trim music and voice idan kana son ka bar sautinka yadda yake.
    Undo zai mayar da abin da aka datse kafin ka rufe project.
@@ -30,7 +33,7 @@ HTTPS mai static files, ko localhost a wayar kanta.
    mai karɓar hoto da JSON, da ElevenLabs voice ID. Ba sai ka saka keys don
    manual editing ba. Ka yi amfani da keys masu iyaka a na'urar da ka amince da ita.
 5. AI Studio yana aika prompt da skill da plugins da aka kunna zuwa provider. Idan ka kunna Auto-review,
-   ana aika hotuna uku na kowane scene don gyara sau ɗaya. Idan ka kunna voice,
+   Visual review yana aika hotuna uku na kowane scene. Code review yana aika code da sakamakon gwaji ba tare da hotuna ba. Idan ka kunna voice,
    ElevenLabs na karɓar rubutun narration na duka project. Waɗannan suna buƙatar
    intanet kuma providers na iya cajar kuɗi. Wasu browsers ko providers na iya
    hana direct API requests. Kada ka saka sirri a prompt ko skill.
@@ -48,7 +51,9 @@ HTTPS mai static files, ko localhost a wayar kanta.
    prompt da waƙa da voice-over a IndexedDB a wannan browser. Jira alamar
    kore kafin rufewa. JSON na export bai ƙunshi audio ko password ba.
    Create browser password → sa kalmar sirri mai akalla haruffa 8. A Settings,
-   zaɓi Remember API keys with my password idan kana son dawo da su bayan reload.
+   zaɓi API key storage → Forget after… ka sa mintuna, sa’o’i ko kwanaki.
+   Save & use provider yana sake fara ƙirga lokacin dukkan keys har da na murya.
+   Remember until I clear keys yana ajiyewa har sai ka goge keys.
    Idan ba ka zaɓa ba, keys za su goge a reload. Lock now yana kulle wannan tab.
    Babu hanyar dawo da password idan ka manta. Idan ka goge site data,
    ka koma wani browser ko ka yi amfani da incognito ba za ka ga ajiyar ba.

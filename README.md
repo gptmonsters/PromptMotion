@@ -30,7 +30,7 @@ Try the same project shown above. It has three four-second scenes, no external a
 | **Scenes** | Combine waves, orbits, tunnels, gradients and typography. Change order, duration, color and animation. |
 | **Timeline** | Scrub, zoom, split, duplicate, delete, keep a range or trim audio along with the video. |
 | **Audio & Voice** | Import music and recorded narration, adjust their starting positions and levels, or synthesize speech with ElevenLabs. |
-| **AI Studio** | Generate a full project or revise one selected scene. Optionally request one visual review pass. |
+| **AI Studio** | Generate a full project or revise one selected scene. Set **Seconds** (1–180) or type a duration in your prompt. Choose visual or code review. |
 | **Skills** | Reuse style instructions and import selected text files from a plugin ZIP. |
 | **My projects** | Keep separate projects and audio in this browser, set a local password and save scene JSON. |
 
@@ -65,6 +65,10 @@ The screenshot shows a prompt ready to submit alongside the manual example. Actu
 > Create a 12-second title sequence about dawn. Use three four-second scenes. Start with violet waves, move into slow blue orbits and finish with a warm sunrise. Keep each title under four words. Use continuous motion and a clean background.
 
 Use **Settings → Motion provider** to configure a model. Gemini, Claude, OpenAI, Grok, OpenRouter, DeepSeek, Groq, Mistral and Together AI have presets. The **Custom** and **Cursor** entries require a compatible HTTPS Chat Completions endpoint. A subscription to a chat app does not guarantee API access.
+
+Select a timeline clip and drag either edge to trim it. The ruler keeps the same scale after a cut.
+
+Keys stay in memory by default. Open **Settings → API key storage → Forget after…** to set a timer in minutes, hours or days. Saving again restarts the timer for all motion and voice keys.
 
 **Before entering a key**, read [what leaves your browser](SECURITY.md#data-flow). The provider receives your request directly. Browser code can access keys while in use. Use a restricted key, set a budget where supported and leave key storage disabled on shared devices.
 

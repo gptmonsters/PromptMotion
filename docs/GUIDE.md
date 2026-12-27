@@ -2,7 +2,7 @@
 
 [Editor](https://promptmotion-nine.vercel.app/) · [Overview](../README.md) · [Hausa](HAUSA.md) · [Security](../SECURITY.md)
 
-This guide uses version 0.4. Start with the manual workflow if you want to try the editor without sending a request to an AI service.
+This guide uses version 0.5. Start with the manual workflow if you want to try the editor without sending a request to an AI service.
 
 ## Installation and offline use
 
@@ -34,6 +34,7 @@ The white playhead marks the current time. Tap the ruler to jump to a position. 
 | Goal | Steps |
 | --- | --- |
 | Split one clip | Place the playhead at least 0.25 seconds from both edges. Press the scissors icon. |
+| Shorten a scene | Select the clip and drag its left or right handle inward. The ruler keeps its scale. This edits video only. |
 | Remove a section | Select **Trim**, set **From** and **To** in seconds, then choose **Delete range**. Later clips move left. |
 | Keep an excerpt | Select **Trim**, enter the two times and choose **Keep only range**. |
 | Shorten one end | Position the playhead inside the clip. Choose **Trim left** to drop the beginning or **Trim right** to drop the end. |
@@ -63,19 +64,19 @@ A short voice-over leaves the remaining visuals intact. Audio past the end of th
 1. Read [what the app sends](../SECURITY.md#data-flow). Use an API key you control, never an account password.
 2. Open the gear icon and choose **Motion provider**. The built-in providers attempt to list models after you enter a key. For **Custom** or **Cursor**, verify the HTTPS base URL first, then enter the key and select **Find models**. Use the base URL including the API version, without the final `/chat/completions` path.
 3. Select a model or type the **Model ID**. Pick one that can produce structured text and code. A listed model may still reject image input or require separate access.
-4. Choose **Save & use provider**. Switch providers from the menu at the top of AI Studio. If model discovery is unavailable, check the ID in the provider's own dashboard.
+4. Choose **This tab only**, **Forget after…** (1 minute to 365 days) or **Remember until I clear keys**. The last two require a local password. The choice covers all providers and voice. Choose **Save & use provider** to apply it and restart any timer. Switch providers from the menu at the top of AI Studio. If model discovery is unavailable, check the ID in the provider's own dashboard.
 5. For an initial test, turn off **Auto-review preview** and **Generate voice-over**. This keeps the first request simple.
 
 ### Generate and revise
 
 1. In **AI Studio**, use **Full project** for a new sequence. This replaces the current scenes. Save a JSON copy first if you want to keep both versions.
-2. Set **Length (sec)** to **12**. Choose a skill and enter a prompt that describes the subject, timing, language and layout.
+2. Set **Seconds** to **12**. A duration in English or Hausa can fill this field automatically. A manual value takes priority until you select **Use prompt time**. Choose 1–180 seconds. Choose a skill and enter a prompt that describes the subject, timing, language and layout.
 
    > Create a 12-second Hausa introduction to a photography course. Use three scenes of four seconds each. Open with “Koyi ɗaukar hoto”, animate an aperture diagram, then end with “Fara yau”. Keep the titles large and leave space around the edges.
 
 3. Choose **Generate motion** and keep the tab open. Preview each scene. Check spelling, contrast, timing and the safe area around the title.
 4. To revise one scene, select its clip, choose **Edit with AI**, verify **Selected scene** and set the desired duration. For example, ask the model to slow the aperture animation and retain the title.
-5. With an image-capable model, enable **Auto-review preview** for one extra correction pass. The app samples frames at 15%, 55% and 90% of each working scene. This can increase provider charges. A failed review can leave the original draft in place.
+5. Enable **Auto-review preview** for one extra correction pass. Choose **Code review** for text models or **Visual review** to send samples to an image-capable model. The app samples frames at 15%, 55% and 90% of each working scene. This can increase provider charges. A failed review can leave the original draft in place.
 
 ## Edit scene code
 
@@ -120,7 +121,7 @@ The JS field is a synchronous function body. It receives `ctx`, `w`, `h`, elapse
 ## Reuse a style
 
 - **Skill.** Open **Skills**, edit the instructions or import a Markdown or text file. Give it a new name and choose **Save & activate**. Select it under **Active skill** in AI Studio.
-- **Plugin.** In **Skills**, choose **Download sample ZIP**, then **Import plugin ZIP**. Expand each file in the review dialog. Uncheck anything private or irrelevant, then choose **Install & enable**. Use the checkbox beside the installed plugin to disable it.
+- **Plugin.** In **Skills**, choose **Download sample ZIP**, then **Import plugin ZIP**. Expand each file in the review dialog. Long files appear as separate parts. Check the selection counter before installing. A matching name changes the button to **Replace & enable**. Uncheck anything private or irrelevant, then choose **Install & enable**. Use the checkbox beside the installed plugin to disable it.
 
 A ZIP needs a recognized manifest (`plugin.json`, `manifest.json` or `ai-plugin.json`) or a `SKILL.md`. Selected text resources can be Markdown, plain text, JSON or YAML. Limits include 5 MB per archive, 250 entries and 32,000 selected characters per plugin. Plugin scripts and MCP servers do not execute. Enabled instructions can still influence generated code.
 
