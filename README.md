@@ -1,70 +1,86 @@
-# PromptMotion
+<div align="center">
+  <img src="192.png" width="72" height="72" alt="">
+  <h1>PromptMotion</h1>
+  <p><strong>Make motion graphics in your browser, one editable scene at a time.</strong></p>
+  <p><a href="https://promptmotion-nine.vercel.app/"><strong>Open the editor</strong></a> · <a href="https://raw.githubusercontent.com/gptmonsters/PromptMotion/main/docs/media/walkthrough.mp4">Watch the 20-second demo</a> · <a href="docs/GUIDE.md">User guide</a> · <a href="LICENSE">MIT license</a></p>
+</div>
 
-**Create motion graphics directly in your browser.**
+![PromptMotion on desktop showing the First Light title, scene controls and three clips on a twelve-second timeline](docs/media/editor.jpg)
 
-PromptMotion is an offline-capable, browser-based motion graphics editor with optional AI-assisted scene generation, timeline editing, audio and voiceover tools.
+PromptMotion turns text, shapes and audio into short animated videos. Start with the built-in effects, write your own HTML, CSS and Canvas JavaScript, or ask an AI model to draft a scene. You can inspect and edit the result before exporting.
 
-[Launch the live demo](https://promptmotion-nine.vercel.app/)
+**No account or API key is required to edit, preview or export.** The editor runs on your device. After the first successful online load and cache setup, you can work offline. AI generation and model lookup require a connection to a provider you choose.
 
-## Features
+## Make your first video
 
-- Manual scene editing with HTML, CSS and Canvas JavaScript.
-- AI Studio with configurable providers, models, skills and optional scene review.
-- Timeline duration controls, range trimming and undo.
-- Local audio and voiceover editing, with optional ElevenLabs narration.
-- IndexedDB project storage and offline PWA support.
-- Browser-dependent WebM or MP4 export.
-- ZIP-based skill import without executing plugin scripts.
+Try the same project shown above. It has three four-second scenes, no external assets and no custom JavaScript.
 
-## Getting started
+1. [Download First Light](https://raw.githubusercontent.com/gptmonsters/PromptMotion/main/examples/first-light.json). If your browser displays the JSON, save the file with a `.json` extension.
+2. [Open PromptMotion](https://promptmotion-nine.vercel.app/), select the **folder** icon and expand **Import or export JSON**. Choose the downloaded file.
+3. Select **First Light** on the timeline, open **Edit**, change the title to **Morning Light** and choose **Apply changes**.
+4. Press **Play**. Open **Trim**, enter **5** and **6** seconds, then choose **Delete range**. The project now runs for 11 seconds. Use **Undo** to bring it back to 12.
+5. Choose **Export** and select a video format offered by your browser. Keep the tab visible until the download finishes.
 
-No build step or backend is required.
+[Download the silent walkthrough (MP4)](docs/media/walkthrough.mp4) · [Read the walkthrough transcript](docs/GUIDE.md#walkthrough-transcript)
 
-```bash
+## Explore the editor
+
+| Tool | What you can do |
+| --- | --- |
+| **Scenes** | Combine waves, orbits, tunnels, gradients and typography. Change order, duration, color and animation. |
+| **Timeline** | Scrub, zoom, split, duplicate, delete, keep a range or trim audio along with the video. |
+| **Audio & Voice** | Import music and recorded narration, adjust their starting positions and levels, or synthesize speech with ElevenLabs. |
+| **AI Studio** | Generate a full project or revise one selected scene. Optionally request one visual review pass. |
+| **Skills** | Reuse style instructions and import selected text files from a plugin ZIP. |
+| **My projects** | Keep separate projects and audio in this browser, set a local password and save scene JSON. |
+
+<p align="center">
+  <img src="docs/media/mobile.jpg" width="23%" alt="Portrait preview of Blue Hour in the phone layout">
+  &nbsp;
+  <img src="docs/media/trim.jpg" width="72%" alt="Desktop Trim timeline dialog with start and end controls">
+</p>
+
+Choose **16:9** for a landscape video, **9:16** for a vertical clip, or **1:1** or **4:5** for a feed post. Check the text layout again after changing ratios.
+
+## Install or run locally
+
+On Android or desktop, open the [live app](https://promptmotion-nine.vercel.app/) in a compatible browser and select **Install app** from its menu. On iPhone, open the site in Safari and use **Share → Add to Home Screen**.
+
+To run a copy you can inspect yourself, use Git and Python 3. There is no package installation or build step.
+
+```sh
 git clone https://github.com/gptmonsters/PromptMotion.git
 cd PromptMotion
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-Open http://localhost:8080 in Chrome or another compatible browser. You can also open index.html directly for manual editing; PWA installation requires HTTPS or localhost.
+Open [http://localhost:8080](http://localhost:8080). On Windows, use `py -3` in place of `python3`. For a hosted copy, serve the static files over HTTPS. [Installation and offline checks](docs/GUIDE.md#installation-and-offline-use)
 
-## How to use
+## Optional AI workflow
 
-1. Create a blank project from My Projects.
-2. Add a scene manually or generate scenes using AI Studio.
-3. Select a scene and choose Edit to change its duration or content. Use Edit scene code to test HTML, CSS and Canvas JavaScript.
-4. Use Trim to delete a range or keep only a selected range. Choose whether audio should be trimmed too.
-5. Import music or voiceover, adjust volume, start time and trim.
-6. Preview your work and wait for the green save indicator.
-7. Export the video and keep the app open until rendering completes.
+![AI Studio with a sample prompt, twelve-second duration and automatic review selected beside the manually built First Light project](docs/media/studio.jpg)
 
-## AI configuration
+The screenshot shows a prompt ready to submit alongside the manual example. Actual generated scenes depend on your model.
 
-In Settings, choose a provider and model, enter your own API key and save the configuration. Custom providers require a compatible HTTPS OpenAI Chat Completions endpoint. Optional ElevenLabs narration requires a voice ID and API key. AI features require internet access and may incur provider charges. Manual editing does not require keys.
+> Create a 12-second title sequence about dawn. Use three four-second scenes. Start with violet waves, move into slow blue orbits and finish with a warm sunrise. Keep each title under four words. Use continuous motion and a clean background.
 
-Skills can be imported as ZIP files (up to 5 MB, 250 entries and 32,000 selected characters). Review their contents before enabling them. Scripts and MCP are not executed.
+Use **Settings → Motion provider** to configure a model. Gemini, Claude, OpenAI, Grok, OpenRouter, DeepSeek, Groq, Mistral and Together AI have presets. The **Custom** and **Cursor** entries require a compatible HTTPS Chat Completions endpoint. A subscription to a chat app does not guarantee API access.
 
-## Privacy and limitations
+**Before entering a key**, read [what leaves your browser](SECURITY.md#data-flow). The provider receives your request directly. Browser code can access keys while in use. Use a restricted key, set a budget where supported and leave key storage disabled on shared devices.
 
-Projects and audio are stored in IndexedDB in the current browser. There is no cloud sync. Clearing site data removes local projects; JSON exports do not include audio or passwords. Use a single tab. Optional password-protected key storage requires a password of at least eight characters; forgotten passwords cannot be recovered. AI requests send relevant prompts, skills and optional review images or narration to the configured providers. Use restricted keys and trusted projects only. Generation and export require the app to remain open. Export format depends on browser support.
+## Storage and export
 
-## Project structure
+- Projects and audio live in IndexedDB for the current browser profile and site address. The hosted app and a localhost copy have separate workspaces.
+- A project JSON file contains scenes and their source code. **Keep your original audio files separately.** Clearing site data can erase the workspace. There is no password recovery.
+- Video recording runs in real time. WebM and MP4 options depend on the browser. You can also save an individual frame as PNG.
 
-- `index.html` — editor, Canvas rendering and Web Audio.
-- `sw.js` — offline caching.
-- `manifest.webmanifest` — PWA configuration.
-- App icons — installable app assets.
+## Documentation and community
 
-Includes fflate 0.8.2 (MIT) for ZIP handling.
-
-## Screenshots
-
-Verified screenshots are pending. Explore the live demo in the meantime.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and improvements are welcome.
+- [Step-by-step guide](docs/GUIDE.md) covers audio, AI, plugins, scene code, saving, export and troubleshooting.
+- [Hausa quick guide](docs/HAUSA.md) · [First Light project](examples/first-light.json)
+- [Contribute](CONTRIBUTING.md) · [Report a bug or request a feature](https://github.com/gptmonsters/PromptMotion/issues/new/choose) · [Security and privacy](SECURITY.md)
+- [Version history](CHANGELOG.md) · [Community guidelines](CODE_OF_CONDUCT.md)
 
 ## License
 
-See [LICENSE](LICENSE).
+PromptMotion is available under the [MIT License](LICENSE). The bundled fflate 0.8.2 library retains its [original MIT notice](THIRD_PARTY_NOTICES.md).

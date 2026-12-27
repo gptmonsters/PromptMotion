@@ -1,0 +1,9 @@
+{
+  "name": "First Light",
+  "ratio": "16:9",
+  "scenes": [
+    {"title":"First Light","tag":"01   /   D A W N","sub":"A study in color and motion","duration":4,"effect":"Waves","move":"Rise","color":"#8855ff"},
+    {"title":"Blue Hour","tag":"02   /   O R B I T","sub":"Follow the curve","duration":4,"effect":"Orbit","move":"Zoom","color":"#268bd2"},
+    {"title":"After Glow","tag":"03   /   H O R I Z O N","sub":"The day begins again","duration":4,"effect":"Sunrise","move":"Slide","color":"#ff7858"}
+  ]
+}
